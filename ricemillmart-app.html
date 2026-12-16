@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rice Mill Godown Management · One file</title>
+<style>
+  :root {
+    --navy-900: #0f1a30;
+    --navy-800: #16233d;
+    --navy-700: #1e2f52;
+    --navy-500: #3a5a99;
+    --gold: #e5a52c;
+    --gold-soft: #fdf2dc;
+    --ink: #101a2c;
+    --muted: #68748a;
+    --line: #e3e8f1;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    background: radial-gradient(120% 80% at 50% 0%, #1b2c4d 0%, #0f1a30 55%, #0a1220 100%);
+    display: grid;
+    place-items: stretch;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .phone {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    overflow: hidden;
+    background: #f4f6fa;
+    box-shadow: none;
+  }
+
+  .bar {
+    flex: 0 0 auto;
+    padding: 0;
+    background: linear-gradient(140deg, #2e4a86, #1a2c4c);
+    color: #fff;
+  }
+  .bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 16px 16px 18px;
+  }
+  .bar__btn {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+  }
+  .bar__btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .bar h1 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 650;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sheet { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 20px; }
+  .sheet__col { width: 100%; max-width: 430px; margin: 0 auto; }
+
+  .logo-plate {
+    display: grid;
+    place-items: center;
+    margin: 16px 16px 0;
+    padding: 12px 16px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px -18px rgba(16, 26, 44, 0.7);
+  }
+  .logo-plate img { display: block; width: 100%; max-width: 250px; height: auto; }
+
+  .view { display: none; }
+  .view.is-on { display: block; }
+
+  /* home */
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 16px 0;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(229, 165, 44, 0.16), rgba(58, 90, 153, 0.35));
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 12px 26px -22px rgba(16, 26, 44, 0.8);
+  }
+  .avatar {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #2b1a06;
+    font-size: 14px;
+    font-weight: 750;
+    box-shadow: 0 0 0 3px rgba(229, 165, 44, 0.25);
+  }
+  .who strong { display: block; font-size: 14.5px; }
+  .who small { display: block; font-size: 11.5px; color: #46516a; }
+  .live {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1f7a4d;
+    background: #e8f4ec;
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+
+  .menu {
+    margin: 16px 16px 0;
+    background: #fff;
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow: 0 16px 34px -26px rgba(16, 26, 44, 0.6);
+  }
+  .row, .grp > button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .row + *, .grp + * { border-top: 1px solid var(--line); }
+  .row:hover, .grp > button:hover { background: #f4f7fc; }
+  .row svg, .grp > button svg { flex: 0 0 auto; color: var(--navy-500); }
+  .row.is-active { background: linear-gradient(100deg, #eef3fc, #f7f9fe); box-shadow: inset 3px 0 0 var(--gold); }
+  .row.is-active svg { color: var(--navy-700); }
+  .grp > button .plus {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #eef2f9;
+    color: var(--navy-700);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .grp.is-open > button .plus { background: var(--gold-soft); color: #a5730f; }
+  .sub { display: none; flex-direction: column; gap: 2px; padding: 2px 0 10px 52px; }
+  .grp.is-open .sub { display: flex; }
+  .sub a {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .sub a:hover, .sub a.is-active { background: #edf2fb; color: var(--navy-700); }
+  .sub a.is-active { box-shadow: inset 3px 0 0 var(--gold); }
+
+  .foot { margin: 18px 20px 0; text-align: center; font-size: 11.5px; color: #8a95a9; }
+
+  /* breadcrumb + title */
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 16px 18px 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy-500);
+  }
+  .crumbs .sep { color: #aeb8cb; }
+  .crumbs strong { color: var(--navy-700); }
+  .crumbs a { color: var(--navy-500); text-decoration: none; cursor: pointer; }
+  .crumbs a:hover { text-decoration: underline; }
+
+  .title { display: flex; align-items: flex-start; gap: 10px; margin: 10px 18px 0; }
+  .title__mark {
+    flex: 0 0 auto;
+    width: 5px;
+    min-height: 30px;
+    align-self: stretch;
+    border-radius: 4px;
+    background: linear-gradient(var(--gold), #c4841a);
+  }
+  .title h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--navy-900);
+  }
+  .title p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+
+  .card {
+    margin: 14px 16px 0;
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px 16px 20px;
+    box-shadow: 0 16px 34px -26px rgba(16, 26, 44, 0.6);
+  }
+
+  .sect { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #dfe6f2; }
+  .sect:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .sect__head { display: flex; align-items: center; gap: 9px; margin-bottom: 2px; }
+  .step {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--gold-soft);
+    color: #a5730f;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .sect__head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy-800); }
+  .sect__head p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); }
+
+  .field { display: block; margin-top: 16px; }
+  .field:first-of-type { margin-top: 0; }
+  .field__label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #26324a;
+  }
+  .field__label svg { color: var(--gold); }
+  .req { color: #c0392b; }
+  .field__box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #d8e0ec;
+    border-radius: 12px;
+    background: #fbfcfe;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field__box:focus-within {
+    border-color: var(--navy-500);
+    box-shadow: 0 0 0 4px rgba(58, 90, 153, 0.12);
+    background: #fff;
+  }
+  .field__box > svg { flex: 0 0 auto; margin-left: 12px; color: #8d99ad; }
+  .field__box input, .field__box textarea, .field__box select {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 13px 12px 13px 10px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .field__box select { appearance: none; cursor: pointer; padding-right: 32px; }
+  .field__box .chev { margin-left: -25px; margin-right: 10px; color: #8d99ad; pointer-events: none; }
+  .field__box textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+  .field__box input::placeholder, .field__box textarea::placeholder { color: #9aa5b8; }
+  .field__box input[readonly] { color: #5d6980; }
+  .field__hint { display: block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #2e4a86, #1c2c4c);
+    color: #fff;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 14px 26px -18px rgba(30, 47, 82, 0.9);
+  }
+  .submit:hover { background: linear-gradient(120deg, #375a9e, #22355a); }
+  .submit svg { color: var(--gold); }
+
+  .btn-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #2f92e8, #1565c0);
+    color: #fff;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -14px rgba(21, 101, 192, 0.9);
+  }
+  .btn-view:hover { background: linear-gradient(120deg, #42a0f0, #1976d2); }
+  .actrow { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .is-hidden { display: none !important; }
+  .rangelbl {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy-700);
+  }
+  .rangerow { display: flex; align-items: center; gap: 6px; }
+  .rangerow .datebox {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    padding: 9px 4px;
+    border: 1.5px solid #d8e0ec;
+    border-radius: 9px;
+    background: #fbfcfe;
+    font: inherit;
+    font-size: 10.5px;
+    color: var(--ink);
+  }
+  .rangerow .datebox::placeholder { color: #9aa5b8; }
+  .rangerow .datebox:focus { outline: 0; border-color: var(--navy-500); background: #fff; }
+  .rangerow .to { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .rangerow .btn-view { padding: 10px 10px; font-size: 11px; }
+
+  .recent__head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .recent__icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: #a5730f;
+  }
+  .recent h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy-800); }
+  .recent p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+  .table-wrap table { font-size: 12px; }
+  .table-wrap th, .table-wrap td { padding: 8px 4px; }
+  .table-wrap th { font-size: 10.5px; }
+  .table-wrap th, .table-wrap.wrap th { white-space: normal; word-break: normal; overflow-wrap: normal; }
+  .table-wrap td, .table-wrap.wrap td { white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+  .table-wrap .link { white-space: normal; word-break: normal; overflow-wrap: normal; }
+  thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #4c5b76;
+    background: #f3f6fc;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid #eef2f8; color: #3c4760; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: #fafcff; }
+  .link {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--navy-500);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+  .link:hover { color: #22406f; }
+  .empty { padding: 16px; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+  /* drawer */
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 15, 27, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 20;
+  }
+  .phone.is-menu .scrim { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 292px;
+    max-width: 88%;
+    z-index: 30;
+    padding: 14px 12px;
+    background: linear-gradient(180deg, #22365c, #14223b);
+    color: #e9eefb;
+    transform: translateX(-104%);
+    transition: transform 0.22s ease;
+    overflow-y: auto;
+  }
+  .phone.is-menu .drawer { transform: none; }
+  .drawer__top { display: flex; align-items: center; gap: 8px; padding: 6px 4px 10px; }
+  .drawer__logo { flex: 1; background: #fff; border-radius: 10px; padding: 8px 10px; }
+  .drawer__logo img { display: block; width: 100%; height: auto; }
+  .drawer__close {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+  }
+  .drawer__user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 2px 14px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .drawer__avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #2b1a06;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .drawer__user strong { display: block; font-size: 12.5px; }
+  .drawer__user small { display: block; font-size: 10.5px; color: #a9b7d3; }
+
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a, .nav button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #dbe4f5;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .nav a:hover, .nav button:hover { background: rgba(255, 255, 255, 0.09); }
+  .nav svg { flex: 0 0 auto; color: #9db3dc; }
+  .nav .is-active { background: rgba(229, 165, 44, 0.16); color: #fff; box-shadow: inset 3px 0 0 var(--gold); }
+  .nav .is-active svg { color: var(--gold); }
+  .nav .plus { margin-left: auto; font-size: 16px; color: #9db3dc; }
+  .nav .sub { display: none; flex-direction: column; padding: 2px 0 6px 34px; }
+  .nav .grp.is-open .sub { display: flex; }
+  .nav .sub a { padding: 8px 10px; font-size: 12.5px; font-weight: 500; color: #b9c7e2; }
+  .nav .sub a.is-active { background: rgba(255, 255, 255, 0.12); color: #fff; box-shadow: none; }
+
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 40;
+    transform: translate(-50%, 14px);
+    max-width: 88%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #14223b;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 460px) {
+    body { padding: 0; }
+    .phone { max-height: 100%; max-width: none; height: 100%; border-radius: 0; box-shadow: none; }
+    .bar__inner { padding: 14px 14px 16px; }
+    .table-wrap table { font-size: 10.5px; }
+    .table-wrap th { font-size: 9.5px; }
+    .table-wrap th, .table-wrap td { padding: 6px 1px; }
+  }
+</style>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <header class="bar">
+      <div class="bar__inner">
+      <button class="bar__btn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+      </button>
+      <h1 id="barTitle">Rice Mill Godown Management</h1>
+      <button class="bar__btn" type="button" aria-label="Sort">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+      </button>
+      </div>
+    </header>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet__col">
+      <div class="logo-plate">
+        <img src="data:image/jpeg;base64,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" width="300" height="83" alt="RiceMillMart — Buy &amp; Sell Rice Mill Machineries">
+      </div>
+      <div id="views"></div>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+
+    <aside class="drawer" id="drawer" aria-label="Menu">
+      <div class="drawer__top">
+        <div class="drawer__logo"><img src="data:image/jpeg;base64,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" alt="RiceMillMart"></div>
+        <button class="drawer__close" type="button" id="closeBtn" aria-label="Close menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer__user">
+        <div class="drawer__avatar">AK</div>
+        <div>
+          <strong>Arun Kumar</strong>
+          <small>Godown keeper</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="link-item" data-view="home">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg>
+          Home
+        </a>
+
+        <div class="grp is-open">
+          <button type="button" aria-expanded="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+            Master
+            <span class="plus" aria-hidden="true">−</span>
+          </button>
+          <div class="sub">
+            <a class="link-item" data-view="mrm">MRM Master</a>
+            <a class="link-item" data-view="godown">Godown / DPC Master</a>
+            <a class="link-item" data-view="lorry">Lorry Master</a>
+            <a class="link-item" data-view="rate">Rate Master</a>
+            <a class="link-item" data-view="season">Season Master</a>
+          </div>
+        </div>
+
+        <div class="grp">
+          <button type="button" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10M14.5 9.5v10"/></svg>
+            New Entry
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="sub">
+            <a class="link-item" data-view="entry-paddy">Paddy Entry</a>
+            <a class="link-item" data-view="entry-rice">Rice Entry</a>
+          </div>
+        </div>
+
+        <div class="grp">
+          <button type="button" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M3.5 14.5h17"/></svg>
+            Edit
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="sub">
+            <a class="link-item" data-view="edit-paddy">Paddy Entry</a>
+            <a class="link-item" data-view="edit-rice">Rice Entry</a>
+          </div>
+        </div>
+
+        <div class="grp">
+          <button type="button" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m7 15 3-3.5 2.5 2.5L15 11l2.5 4"/><circle cx="9" cy="9" r="1.2"/></svg>
+            Reports
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="sub">
+            <a class="link-item" data-view="report-godown">Godown List</a>
+            <a class="link-item" data-view="report-truck">Godown wise Truck Summary</a>
+            <a class="link-item" data-view="report-waiting">Godown wise Waiting List</a>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- storage ---------------- */
+  var DB_KEY = "rmm.onefile.v3";
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    var p = String(iso).split("-");
+    if (p.length !== 3) return iso;
+    return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
+  }
+  function money(n) {
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return "₹" + Math.round(v).toLocaleString("en-IN");
+  }
+  function num(n) {
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return v.toLocaleString("en-IN");
+  }
+  function slot(minutes) {
+    var m = Math.max(0, Math.round(Number(minutes) || 0));
+    var h = Math.floor(m / 60);
+    var r = m % 60;
+    if (h && r) return h + " h " + r + " m";
+    if (h) return h + " h";
+    return r + " m";
+  }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function uid(prefix) {
+    return prefix + "-" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+  }
+
+  function mkPaddy(sl, date, season, lorry, mrm, godown, variety, bags, gross, tare, moist, rate) {
+    var net = gross - tare;
+    var cut = Math.max(0, moist - 17);
+    return {
+      id: "pa-" + sl, sl: sl, date: date, season: season, lorry: lorry, mrm: mrm, godown: godown,
+      variety: variety, bags: bags, gross: gross, tare: tare, net: net, moisture: moist, rate: rate,
+      amount: Math.round((net * (1 - cut / 100) / 100) * rate), note: ""
+    };
+  }
+  function mkRice(sl, billDate, season, monthYear, lorry, variety, bags, netTonnes, moisture, deposit, frk) {
+    return {
+      id: "ri-" + sl, sl: sl, season: season, monthYear: monthYear, billDate: billDate,
+      acknowledgement: "AK-" + sl, truckMemo: "TM-" + sl, lorry: lorry, deposit: deposit,
+      variety: variety, frk: frk, bags: bags, netTonnes: netTonnes, moisture: moisture,
+      gunnyNB: "20", gunnyONB: "10", gunnySS: "5", riceUnloaded: "Yes",
+      unloadDate: billDate, qcNumber: "QC-" + sl, date: billDate, net: Math.round(netTonnes * 1000)
+    };
+  }
+
+  function seedDb() {
+    return {
+      mrm: [
+        { id: "m1", name: "CLASSIC RICE MILL", address: "No. 14, Trichy Main Road, Villupuram", district: "Villupuram", gst: "33ABCDE1234F1Z5", millCode: "MRM-001", mobile: "98430 12345", email: "mill@classicrice.in" },
+        { id: "m2", name: "SRI BALAJI MODERN RICE MILL", address: "Bypass Road, Panruti, Cuddalore", district: "Cuddalore", gst: "33AACCS7788K1Z2", millCode: "MRM-002", mobile: "90472 11008", email: "balaji@ricemillmart.com" }
+      ],
+      godown: [
+        { id: "g1", name: "VIKRAMANDI", distance: "12" },
+        { id: "g2", name: "GODOWN A", distance: "4" }
+      ],
+      lorry: [
+        { id: "l1", name: "TN 32 AB 4512", remarks: "Owner: Selvam, Villupuram" },
+        { id: "l2", name: "TN 45 CD 8830", remarks: "Owner: Kumar, Cuddalore" },
+        { id: "l3", name: "TN 09 XY 1102", remarks: "Owner: Balu, Salem" },
+        { id: "l4", name: "TN 21 KL 6647", remarks: "Owner: Ravi, Trichy" }
+      ],
+      rate: [
+        { id: "r1", km: "1", tncsc: "12", miller: "10", lorryRate: "8" },
+        { id: "r2", km: "2", tncsc: "13", miller: "11", lorryRate: "9" },
+        { id: "r3", km: "3", tncsc: "14", miller: "12", lorryRate: "10" },
+        { id: "r4", km: "4", tncsc: "15", miller: "13", lorryRate: "11" }
+      ],
+      season: [
+        { id: "s1", name: "Kharif 2026-27", fromMonth: "June 2026", toMonth: "October 2026" },
+        { id: "s2", name: "Samba 2026-27", fromMonth: "October 2026", toMonth: "February 2027" },
+        { id: "s3", name: "Summer 2027", fromMonth: "March 2027", toMonth: "June 2027" }
+      ],
+      paddy: [
+        { id: "pa-1284", sl: 1284, season: "Kharif 2026-27", monthYear: "December 2026", inDate: "2026-12-12", unloadDate: "2026-12-13", issueMemo: "MLM-1024", acknowledgement: "AK", lorry: "TN 21 KL 6647", receiptSource: "TNCSC", billSource: "Miller", variety: "BPT 5204", bags: 240, netTonnes: 7.48, moisture: 16.5, gunnyNB: "20", gunnyONB: "10", gunnySS: "5", gunnySWP: "2", date: "2026-12-12", net: 7480 },
+        { id: "pa-1283", sl: 1283, season: "Kharif 2026-27", monthYear: "December 2026", inDate: "2026-12-12", unloadDate: "2026-12-13", issueMemo: "MLM-1023", acknowledgement: "AK", lorry: "TN 09 XY 1102", receiptSource: "Miller", billSource: "Miller", variety: "ADT 37", bags: 320, netTonnes: 15.82, moisture: 17, gunnyNB: "30", gunnyONB: "12", gunnySS: "6", gunnySWP: "3", date: "2026-12-12", net: 15820 },
+        { id: "pa-1281", sl: 1281, season: "Kharif 2026-27", monthYear: "November 2026", inDate: "2026-12-11", unloadDate: "2026-12-12", issueMemo: "MLM-1021", acknowledgement: "RV", lorry: "TN 32 AB 4512", receiptSource: "TNCSC", billSource: "TNCSC", variety: "ASD 16", bags: 196, netTonnes: 11.32, moisture: 18, gunnyNB: "18", gunnyONB: "8", gunnySS: "4", gunnySWP: "1", date: "2026-12-11", net: 11320 }
+      ],
+      rice: [
+        mkRice(1282, "2026-12-12", "Kharif 2026-27", "December 2026", "TN 45 CD 8830", "Raw rice", 180, 9.0, 16, "Miller", "Nil"),
+        mkRice(1279, "2026-12-11", "Kharif 2026-27", "December 2026", "TN 32 AB 4512", "Boiled rice", 150, 7.5, 17, "TNCSC", "Up to 1%"),
+        mkRice(1276, "2026-12-08", "Samba 2026-27", "November 2026", "TN 09 XY 1102", "Raw rice", 200, 10.0, 18, "Party", "Nil")
+      ],
+      waiting: [
+        { lorry: "TN 32 AB 4512", mrm: "SRI BALAJI MODERN RICE MILL", godown: "GODOWN A", bags: 240, inTime: "06:30", minutes: 320 },
+        { lorry: "TN 45 CD 8830", mrm: "CLASSIC RICE MILL", godown: "GODOWN A", bags: 196, inTime: "07:45", minutes: 250 },
+        { lorry: "TN 09 XY 1102", mrm: "CLASSIC RICE MILL", godown: "VIKRAMANDI", bags: 320, inTime: "09:50", minutes: 125 },
+        { lorry: "TN 21 KL 6647", mrm: "CLASSIC RICE MILL", godown: "GODOWN A", bags: 150, inTime: "11:15", minutes: 40 }
+      ]
+    };
+  }
+
+  function readOld(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      var list = raw ? JSON.parse(raw) : null;
+      return Array.isArray(list) ? list : null;
+    } catch (e) { return null; }
+  }
+
+  var db = (function () {
+    try {
+      var raw = localStorage.getItem(DB_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && parsed.mrm && parsed.paddy) return parsed;
+    } catch (e) {}
+    var fresh = seedDb();
+    var oldMrm = readOld("rmm.mrm.onefile.v1");
+    var oldGd = readOld("rmm.godown.onefile.v1");
+    if (oldMrm && oldMrm.length) fresh.mrm = oldMrm.map(function (m) { return m.id ? m : Object.assign({ id: uid("m") }, m); });
+    if (oldGd && oldGd.length) fresh.godown = oldGd.map(function (g) { return g.id ? g : Object.assign({ id: uid("g") }, g); });
+    return fresh;
+  })();
+
+  if (!Array.isArray(db.rate) || !db.rate.length || db.rate[0].km === undefined) {
+    db.rate = seedDb().rate;
+  }
+  if (!Array.isArray(db.lorry) || !db.lorry.length || db.lorry[0].remarks === undefined) {
+    db.lorry = seedDb().lorry;
+  }
+  if (!Array.isArray(db.season) || !db.season.length || db.season[0].fromMonth === undefined) {
+    db.season = seedDb().season;
+  }
+  if (!Array.isArray(db.paddy) || !db.paddy.length || db.paddy[0].monthYear === undefined) {
+    db.paddy = seedDb().paddy;
+  }
+  if (!Array.isArray(db.rice) || !db.rice.length || db.rice[0].monthYear === undefined) {
+    db.rice = seedDb().rice;
+  }
+
+  function saveDb() {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+  }
+  saveDb();
+
+  function nextSl() {
+    var max = 1250;
+    (db.paddy || []).concat(db.rice || []).forEach(function (r) {
+      if (Number(r.sl) > max) max = Number(r.sl);
+    });
+    return max + 1;
+  }
+
+  /* ---------------- icons ---------------- */
+  var ICONS = {
+    mill: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h6M9 13.5h6"/>',
+    store: '<path d="m3 9 9-6 9 6v10.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5Z"/><path d="M8 21v-6h8v6"/><path d="M9 9.5h6"/>',
+    pin: '<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/>',
+    card: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h4M7 13h4M14.5 9.5h2.5M14.5 13h2.5"/>',
+    code: '<path d="M4 4v16M8 4v16M12 4v16M16 4v16M20 4v16"/>',
+    phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+    ruler: '<path d="M4 19h16"/><path d="M6.5 19 12 5l5.5 14"/><path d="M9 12h6"/>',
+    truck: '<path d="M2.5 16.5V7.5h10.5v9"/><path d="M13 10.5h4l3 3v3h-2"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+    user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/>',
+    note: '<path d="M4 20V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V20"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
+    tag: '<path d="M20 12.5 12.5 20a2 2 0 0 1-2.8 0L4 14.3a2 2 0 0 1-.6-1.4V5.5A1.5 1.5 0 0 1 5 4h7.4a2 2 0 0 1 1.4.6l6.2 6.2a1.9 1.9 0 0 1 0 1.7Z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+    box: '<path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9Z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/>',
+    scale: '<path d="M12 4v16M6 8h12"/><path d="m6 8-3 6h6Zm12 0-3 6h6Z"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+    list: '<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    chart: '<path d="M3.5 3.5v17h17"/><rect x="7" y="12" width="3" height="5.5" rx="0.8"/><rect x="13" y="8.5" width="3" height="9" rx="0.8"/>',
+    edit: '<path d="M4 20h4.5L20 8.5a2.6 2.6 0 0 0-3.7-3.7L4.8 16.3Z"/><path d="m14.7 6.3 3.7 3.7"/><path d="M4 20h16"/>',
+    drop: '<path d="M12 3.5c3.2 4 5.5 6.8 5.5 9.4a5.5 5.5 0 0 1-11 0c0-2.6 2.3-5.4 5.5-9.4Z"/>',
+    fuel: '<path d="M6 20V5.5A1.5 1.5 0 0 1 7.5 4h5A1.5 1.5 0 0 1 14 5.5V20"/><path d="M4 20h12M17 8h2.5a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5"/><path d="M8 8h4"/>',
+    home: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/>',
+    phone2: '<path d="M7 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5.5 5.7 2 2 0 0 1 7 3.5Z"/>',
+    end: '<path d="M4 20V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V20"/><path d="M8 9h8M8 12.5h8M8 16h5"/>'
+  };
+
+  function ico(name, size, cls) {
+    var body = ICONS[name] || ICONS.tag;
+    return '<svg class="' + (cls || "") + '" width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+
+  /* ---------------- schemas ---------------- */
+  var F = {
+    text: function (k, label, ph, icon) { return { k: k, label: label, type: "text", ph: ph, icon: icon }; },
+    num: function (k, label, ph, icon) { return { k: k, label: label, type: "text", mode: "numeric", ph: ph, icon: icon }; },
+    date: function (k, label) { return { k: k, label: label, type: "date", icon: "calendar" }; },
+    tel: function (k, label, ph) { return { k: k, label: label, type: "tel", ph: ph, icon: "phone2" }; },
+    sel: function (k, label, opts, icon, blank) { return { k: k, label: label, type: "select", opts: opts, blank: blank, icon: icon }; },
+    area: function (k, label, ph, icon) { return { k: k, label: label, type: "textarea", ph: ph, icon: icon }; },
+    textarea: function (k, label, ph, icon) { return { k: k, label: label, type: "textarea", ph: ph, icon: icon }; }
+  };
+
+  var KM_OPTS = (function () {
+    var out = [];
+    for (var i = 1; i <= 40; i++) out.push(String(i));
+    return out;
+  })();
+
+  var PADDY_VARIETIES = ["BPT 5204", "ADT 37", "CR 1009", "ASD 16", "CO 51"];
+  var RICE_VARIETIES = ["Raw rice", "Boiled rice", "Steam rice", "Broken rice"];
+  var RICE_DEPOSITS = ["TNCSC", "Miller", "Party"];
+
+  var SEASON_MONTHS = (function () {
+    var names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var out = [];
+    for (var y = 2026; y <= 2027; y++) {
+      for (var m = 0; m < 12; m++) out.push(names[m] + " " + y);
+    }
+    return out;
+  })();
+
+  var MASTERS = {
+    mrm: {
+      title: "MRM Master",
+      note: "Add or edit a rice mill. Tap a mill name to edit.",
+      fields: [
+        Object.assign(F.text("name", "Name of the MRM", "MRM Name", "mill"), { req: true }),
+        F.textarea("address", "Address", "Address", "pin"),
+        F.text("district", "District", "District", "globe"),
+        F.text("gst", "GST Number", "GST Number", "card"),
+        F.text("millCode", "Mill Code", "Mill Code", "code"),
+        F.tel("mobile", "Mobile Number", "Mobile Number"),
+        { k: "email", label: "Email Id", type: "email", ph: "Ex: example@example.com", icon: "mail" }
+      ],
+      cols: [
+        { k: "name", label: "MRM Name", link: true },
+        { k: "district", label: "District" },
+        { k: "gst", label: "GST Number" },
+        { k: "millCode", label: "Mill Code" },
+        { k: "mobile", label: "Mobile" },
+        { k: "email", label: "Email" }
+      ]
+    },
+    godown: {
+      title: "Godown / DPC<br>Master",
+      note: "Add a godown and its distance. Tap a name to edit.",
+      fields: [
+        Object.assign(F.text("name", "Name of the Godown / DPC", "Godown  Name", "store"), { req: true }),
+        Object.assign(F.num("distance", "Distance", "Distance", "ruler"), { req: true, hint: "Write the distance in km. Example: 12." })
+      ],
+      cols: [{ k: "name", label: "Godown / DPC Name", link: true }, { k: "distance", label: "Distance" }]
+    },
+    lorry: {
+      title: "Lorry Master",
+      note: "Add a lorry and a remark. Tap the lorry number to edit.",
+      fields: [
+        Object.assign(F.text("name", "Lorry Number", "Lorry Number", "truck"), { req: true }),
+        F.textarea("remarks", "Remarks", "Remarks", "note")
+      ],
+      cols: [
+        { k: "name", label: "Lorry Number", link: true },
+        { k: "remarks", label: "Remarks" }
+      ]
+    },
+    rate: {
+      title: "Rate Master (per KM)",
+      note: "Rates for each KM. Tap the KM number in the table to edit.",
+      fields: [
+        Object.assign(F.sel("km", "KM", KM_OPTS, "ruler"), { req: true }),
+        Object.assign(F.num("tncsc", "TNCSC Rate", "TNCSC Rate", "coins"), { req: true }),
+        Object.assign(F.num("miller", "Rate Provided to Miller", "Rate Provided to Miller", "mill"), { req: true }),
+        Object.assign(F.num("lorryRate", "Rate Provided to Lorry Owner", "Rate Provided to Lorry Owner", "truck"), { req: true })
+      ],
+      cols: [
+        { k: "km", label: "KM", link: true },
+        { k: "tncsc", label: "TNCSC Rate", money: true },
+        { k: "miller", label: "Rate Provided to Miller", money: true },
+        { k: "lorryRate", label: "Rate Provided to Lorry Owner", money: true }
+      ]
+    },
+    season: {
+      title: "Season Master",
+      note: "Add a season name and its months. Tap the season name to edit.",
+      fields: [
+        Object.assign(F.text("name", "Name of the Season", "Name of the Season", "calendar"), { req: true }),
+        Object.assign(F.sel("fromMonth", "Season Month From", SEASON_MONTHS, "calendar", "Select Month & Year"), { req: true }),
+        Object.assign(F.sel("toMonth", "Season Month To", SEASON_MONTHS, "calendar", "Select Month & Year"), { req: true })
+      ],
+      cols: [
+        { k: "name", label: "Name of the Season", link: true },
+        { k: "fromMonth", label: "Season From" },
+        { k: "toMonth", label: "Season To" }
+      ]
+    }
+  };
+
+  var TITLES = {
+    home: "Rice Mill Godown Management",
+    mrm: "MRM Master", godown: "Godown / DPC Master", lorry: "Lorry Master", rate: "Rate Master", season: "Season Master",
+    "entry-paddy": "Paddy Entry",     "entry-rice": "Rice Entry",
+    "edit-paddy": "Edit - Paddy Entry", "edit-rice": "Edit - Rice Entry",
+    "report-godown": "Godown List Report", "report-truck": "Godown wise Truck Summary Report", "report-waiting": "Godown wise Waiting List"
+  };
+
+  var GROUP = {
+    mrm: "Master", godown: "Master", lorry: "Master", rate: "Master", season: "Master",
+    "entry-paddy": "New Entry", "entry-rice": "New Entry",
+    "edit-paddy": "Edit", "edit-rice": "Edit",
+    "report-godown": "Reports", "report-truck": "Reports", "report-waiting": "Reports"
+  };
+
+  /* ---------------- small builders ---------------- */
+  function crumbs(view) {
+    var g = GROUP[view];
+    var tail = g ? ' <span class="sep">›</span> <strong>' + esc(g) + "</strong>" : " <span class=\"sep\">›</span> <strong>Dashboard</strong>";
+    return '<nav class="crumbs" aria-label="Path">' + ico("home", 14) +
+      '<a data-view="home">Home</a>' + tail + "</nav>";
+  }
+
+  function heading(view) {
+    var m = MASTERS[view];
+    return '<div class="title"><span class="title__mark" aria-hidden="true"></span><div><h2>' +
+      (m ? m.title : esc(TITLES[view] || "")) + "</h2><p>" + esc(m ? m.note : (SUB_NOTES[view] || "")) + "</p></div></div>";
+  }
+
+  var SUB_NOTES = {
+    "entry-paddy": "Fill the lorry, load and godown details. Weight and amount calculate as you type.",
+    "entry-rice": "Fill the fields in this order and press Save entry.",
+    "edit-paddy": "Pick a Season and Month & Year, then press VIEW DETAILS.",
+    "edit-rice": "Pick a Season and Month & Year, then press VIEW DETAILS.",
+    "report-godown": "Bags in each godown, from the saved entries.",
+    "report-truck": "Lorries, bags and amount for each godown.",
+    "report-waiting": "Lorries at the gate and their wait time."
+  };
+
+  function fieldHTML(f, id, value, labelText) {
+    var label = labelText || f.label;
+    var input;
+    if (f.type === "textarea") {
+      input = '<textarea id="' + id + '" rows="3" placeholder="' + esc(f.ph || "") + '">' + esc(value || "") + "</textarea>";
+    } else if (f.type === "select") {
+      input = '<select id="' + id + '">' +
+        (f.blank ? '<option value="">' + esc(f.blank) + "</option>" : "") +
+        f.opts.map(function (o) {
+          var v = typeof o === "string" ? o : o.v;
+          var t = typeof o === "string" ? o : o.t;
+          return "<option" + (String(value || "") === String(v) ? " selected" : "") + ">" + esc(t) + "</option>";
+        }).join("") + '</select><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    } else {
+      input = '<input id="' + id + '" type="' + f.type + '"' +
+        (f.mode ? ' inputmode="' + f.mode + '"' : "") +
+        (f.readonly ? " readonly" : "") +
+        ' placeholder="' + esc(f.ph || "") + '" value="' + esc(value || "") + '">';
+    }
+    return '<label class="field"><span class="field__label">' + ico(f.icon || "tag", 15) + esc(label) +
+      (f.req ? ' <span class="req">*</span>' : "") + "</span>" +
+      '<span class="field__box">' + ico(f.icon || "tag", 17) + input + "</span>" +
+      (f.hint ? '<span class="field__hint">' + esc(f.hint) + "</span>" : "") + "</label>";
+  }
+
+  function cell(col, row) {
+    var v = row[col.k];
+    if (col.money) return money(v);
+    if (col.date) return esc(fmtDate(v));
+    return esc(v);
+  }
+
+  function tableHTML(rows, cols, editAttr, wrap) {
+    var wrapClass = wrap ? " wrap" : "";
+    if (!rows.length) {
+      return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' +
+        '<th>Sl. No.</th>' + cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("") +
+        '</tr></thead><tbody><tr><td class="empty" colspan="' + (cols.length + 1) + '">No record yet. Fill the form and press Submit.</td></tr></tbody></table></div>';
+    }
+    var head = '<th>Sl. No.</th>' + cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("");
+    var body = rows.map(function (r, i) {
+      return "<tr><td>" + (i + 1) + "</td>" + cols.map(function (c, ci) {
+        var text = cell(c, r);
+        if (ci === 0 && c.link) {
+          return '<td><button type="button" class="link" ' + editAttr + '="' + esc(r.id) + '">' + text + "</button></td>";
+        }
+        return "<td>" + text + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+
+  /* ---------------- views ---------------- */
+  function homeView() {
+    function sub(view, label) { return '<a class="link-item" data-view="' + view + '">' + esc(label) + "</a>"; }
+    return '<section class="view is-on" id="view-home">' +
+      '<div class="who"><div class="avatar">AK</div><div><strong>Arun Kumar</strong><small>Godown keeper · Classic Rice Mill</small></div><span class="live">Live</span></div>' +
+      '<nav class="menu">' +
+        '<a class="row link-item is-active" data-view="home">' + ico("home", 19) + "Home</a>" +
+        '<div class="grp is-open"><button type="button" aria-expanded="true">' + ico("list", 19) + 'Master<span class="plus" aria-hidden="true">−</span></button>' +
+          '<div class="sub">' + sub("mrm", "MRM Master") + sub("godown", "Godown / DPC Master") + sub("lorry", "Lorry Master") + sub("rate", "Rate Master") + sub("season", "Season Master") + "</div></div>" +
+        '<div class="grp"><button type="button" aria-expanded="false">' + ico("edit", 19) + 'New Entry<span class="plus" aria-hidden="true">+</span></button>' +
+          '<div class="sub">' + sub("entry-paddy", "Paddy Entry") + sub("entry-rice", "Rice Entry") + "</div></div>" +
+        '<div class="grp"><button type="button" aria-expanded="false">' + ico("edit", 19) + 'Edit<span class="plus" aria-hidden="true">+</span></button>' +
+          '<div class="sub">' + sub("edit-paddy", "Paddy Entry") + sub("edit-rice", "Rice Entry") + "</div></div>" +
+        '<div class="grp"><button type="button" aria-expanded="false">' + ico("chart", 19) + 'Reports<span class="plus" aria-hidden="true">+</span></button>' +
+          '<div class="sub">' + sub("report-godown", "Godown List") + sub("report-truck", "Godown wise Truck Summary") + sub("report-waiting", "Godown wise Waiting List") + "</div></div>" +
+      "</nav>" +
+      '<p class="foot">Season 2026-27 · One file, no other files needed.</p>' +
+    "</section>";
+  }
+
+  function masterView(key) {
+    var m = MASTERS[key];
+    var fields = m.fields.map(function (f) { return fieldHTML(f, "f-" + key + "-" + f.k, ""); }).join("");
+    return '<section class="view" id="view-' + key + '">' + crumbs(key) + heading(key) +
+      '<form class="card" id="form-master-' + key + '" data-master="' + key + '" novalidate>' + fields +
+        '<button class="submit" type="submit">' + ico("check", 18) + '<span id="btn-' + key + '">Submit</span></button>' +
+      "</form>" +
+      '<section class="card recent"><div class="recent__head"><span class="recent__icon">' + ico("clock", 17) + "</span>" +
+        "<div><h3>Recent Updates</h3><p>For edit, tap the " + (key === "mrm" ? "MRM name" : key === "godown" ? "godown / DPC name" : key === "lorry" ? "lorry number" : key === "rate" ? "KM number" : "season name") + " in the table.</p></div></div>" +
+        '<div id="body-' + key + '"></div></section></section>';
+  }
+
+  var ENTRY = {
+    paddy: {
+      key: "paddy",
+      title: "Paddy Entry",
+      note: "Fill the fields in this order and press Submit.",
+      sections: [
+        { name: "Paddy entry", hint: "Season, dates, lorry, load and gunny", fields: [
+          { k: "season", label: "Season", type: "select", icon: "calendar", req: true, blank: "Select Season", opts: [] },
+          { k: "monthYear", label: "Month & Year", type: "select", icon: "calendar", req: true, blank: "Select Month & Year", opts: [] },
+          { k: "inDate", label: "Vehicle Mill In-Date", type: "date", icon: "calendar" },
+          { k: "unloadDate", label: "Mill Unloading Date", type: "date", icon: "calendar" },
+          { k: "issueMemo", label: "Issue Memo", type: "text", icon: "code", ph: "Issue Memo" },
+          { k: "acknowledgement", label: "Acknowledgement", type: "text", icon: "check", ph: "Acknowledgement" },
+          { k: "lorry", label: "Lorry Number", type: "select", icon: "truck", req: true, blank: "Select Lorry Number", opts: [] },
+          { k: "receiptSource", label: "Receipt Source", type: "select", icon: "note", blank: "Select Receipt Source", opts: ["TNCSC", "Miller", "Party"] },
+          { k: "billSource", label: "Bill Source", type: "select", icon: "card", blank: "Select Bill Source", opts: ["TNCSC", "Miller", "Party"] },
+          { k: "variety", label: "Paddy Variety", type: "select", icon: "tag", req: true, blank: "Select Paddy Variety", opts: [] },
+          { k: "bags", label: "Total No. of Bags", type: "text", mode: "numeric", icon: "box", ph: "Total No. of Bags" },
+          { k: "netTonnes", label: "Net Weight (In Tonnes)", type: "text", mode: "decimal", icon: "scale", ph: "Net Weight" },
+          { k: "moisture", label: "Moisture", type: "text", mode: "decimal", icon: "drop", ph: "Moisture" },
+          { k: "gunnyNB", label: "Gunny Condition - NB", type: "text", icon: "box", ph: "Gunny Condition - NB" },
+          { k: "gunnyONB", label: "Gunny Condition - ONB", type: "text", icon: "box", ph: "Gunny Condition - ONB" },
+          { k: "gunnySS", label: "Gunny Condition - SS", type: "text", icon: "box", ph: "Gunny Condition - SS" },
+          { k: "gunnySWP", label: "Gunny Condition - SWP", type: "text", icon: "box", ph: "Gunny Condition - SWP" }
+        ] }
+      ]
+    },
+    rice: {
+      key: "rice",
+      title: "Rice Entry",
+      note: SUB_NOTES["entry-rice"],
+      sections: [
+        { name: "Rice entry", hint: "Season, bill, lorry, load and gunny", fields: [
+          { k: "season", label: "Season", type: "select", icon: "calendar", req: true, blank: "Select Season", opts: [] },
+          { k: "monthYear", label: "Month & Year", type: "select", icon: "calendar", req: true, blank: "Select Month & Year", opts: [] },
+          { k: "billDate", label: "Bill Date", type: "date", icon: "calendar" },
+          { k: "acknowledgement", label: "Acknowledgement Number", type: "text", icon: "check", ph: "Acknowledgement Number" },
+          { k: "truckMemo", label: "Truck Memo", type: "text", icon: "code", ph: "Truck Memo" },
+          { k: "lorry", label: "Lorry Number", type: "select", icon: "truck", req: true, blank: "Select Lorry Number", opts: [] },
+          { k: "deposit", label: "Deposit", type: "select", icon: "coins", blank: "Select Deposit", opts: RICE_DEPOSITS },
+          { k: "variety", label: "Rice Variety", type: "select", icon: "tag", req: true, blank: "Select Rice Variety", opts: RICE_VARIETIES },
+          { k: "frk", label: "FRK", type: "select", icon: "scale", blank: "Select", opts: ["Nil", "Up to 1%", "1-2%", "Above 2%"] },
+          { k: "bags", label: "Total No. of Bags", type: "text", mode: "numeric", icon: "box", ph: "Total No. of Bags" },
+          { k: "netTonnes", label: "Net Weight (In Tonnes)", type: "text", mode: "decimal", icon: "scale", ph: "Net Weight" },
+          { k: "moisture", label: "Moisture", type: "text", mode: "decimal", icon: "drop", ph: "Moisture" },
+          { k: "gunnyNB", label: "Gunny Condition - NB", type: "text", icon: "box", ph: "Gunny Condition - NB" },
+          { k: "gunnyONB", label: "Gunny Condition - ONB", type: "text", icon: "box", ph: "Gunny Condition - ONB" },
+          { k: "gunnySS", label: "Gunny Condition - SS", type: "text", icon: "box", ph: "Gunny Condition - SS" },
+          { k: "riceUnloaded", label: "Rice Unloaded", type: "select", icon: "truck", blank: "Select", opts: ["Yes", "No"] },
+          { k: "unloadDate", label: "Unloading Date", type: "date", icon: "calendar" },
+          { k: "qcNumber", label: "QC Number", type: "text", icon: "note", ph: "QC NUMBER" }
+        ] }
+      ]
+    }
+  };
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function entryView(kind) {
+    var cfg = ENTRY[kind];
+    var view = "entry-" + kind;
+    var defaults = { date: todayISO(), bagwt: "50" };
+    var sections = cfg.sections.map(function (sec, si) {
+      var fields = sec.fields.map(function (f) {
+        var f2 = Object.assign({}, f);
+        if (f2.k === "lorry") f2.opts = db.lorry.map(function (l) { return l.name; });
+        if (f2.k === "mrm") f2.opts = db.mrm.map(function (m) { return m.name; });
+        if (f2.k === "godown") f2.opts = db.godown.map(function (g) { return g.name; });
+        if (f2.k === "variety" && kind === "paddy") f2.opts = PADDY_VARIETIES;
+        if (f2.k === "season") f2.opts = db.season.map(function (s) { return s.name; });
+        if (f2.k === "monthYear") f2.opts = SEASON_MONTHS;
+        return fieldHTML(f2, "e-" + kind + "-" + f2.k, defaults[f2.k] || "");
+      }).join("");
+      return '<div class="sect"><div class="sect__head"><span class="step">' + (si + 1) + "</span>" +
+        "<div><h3>" + esc(sec.name) + "</h3><p>" + esc(sec.hint) + "</p></div></div>" + fields + "</div>";
+    }).join("");
+
+    return '<section class="view" id="view-' + view + '">' + crumbs(view) + heading(view) +
+      '<form class="card" id="entry-' + kind + '" data-entry="' + kind + '" novalidate>' + sections +
+        '<button class="submit" type="submit">' + ico("check", 18) + "Save entry</button>" +
+      "</form></section>";
+  }
+
+  function entryFields(kind, prefix) {
+    var list = [];
+    ENTRY[kind].sections.forEach(function (s) { s.fields.forEach(function (f) { list.push(f); }); });
+    return list.map(function (f) {
+      var f2 = Object.assign({}, f);
+      if (f2.k === "lorry") f2.opts = db.lorry.map(function (l) { return l.name; });
+      if (f2.k === "season") f2.opts = db.season.map(function (s) { return s.name; });
+      if (f2.k === "monthYear") f2.opts = SEASON_MONTHS;
+      if (f2.k === "variety") f2.opts = kind === "paddy" ? PADDY_VARIETIES : RICE_VARIETIES;
+      return fieldHTML(f2, prefix + f2.k, "");
+    }).join("");
+  }
+
+  function editView(kind) {
+    var view = "edit-" + kind;
+    var filter = [
+      { k: "season", label: "Season", type: "select", icon: "calendar", blank: "Select Season", opts: db.season.map(function (s) { return s.name; }) },
+      { k: "monthYear", label: "Month & Year", type: "select", icon: "calendar", blank: "Select Month & Year", opts: SEASON_MONTHS }
+    ].map(function (f) { return fieldHTML(f, "filt-" + kind + "-" + f.k, ""); }).join("");
+    return '<section class="view" id="view-' + view + '">' + crumbs(view) + heading(view) +
+      '<form class="card" id="filter-edit-' + kind + '" data-editfilter="' + kind + '" novalidate>' + filter +
+        '<div class="actrow"><button class="btn-view" type="submit">VIEW DETAILS</button></div></form>' +
+      '<section class="card is-hidden" id="result-edit-' + kind + '"><div class="recent__head"><span class="recent__icon">' + ico("clock", 17) + "</span>" +
+        "<div><h3>Saved " + (kind === "paddy" ? "Paddy" : "Rice") + " entries</h3><p>Latest first. Tap Edit to change a row.</p></div></div>" +
+        '<div id="body-edit-' + kind + '"></div></section>' +
+      '<form class="card is-hidden" id="edit-' + kind + '" data-edit="' + kind + '" novalidate>' +
+        '<div class="sect"><div class="sect__head"><span class="step">' + (kind === "paddy" ? "P" : "R") + "</span>" +
+        "<div><h3>Edit entry</h3><p>Change the values and press Update entry.</p></div></div>" + entryFields(kind, "ed-" + kind + "-") + "</div>" +
+        '<button class="submit" type="submit">' + ico("check", 18) + '<span id="ebtn-' + kind + '">Update entry</span></button>' +
+      "</form></section>";
+  }
+
+  function reportView(kind) {
+    var view = "report-" + kind;
+    return '<section class="view" id="view-' + view + '">' + crumbs(view) + heading(view) +
+      '<form class="card" id="filter-' + view + '" data-repfilter="' + kind + '" novalidate>' +
+        '<label class="rangelbl" for="rp-' + kind + '-from">Date Range :</label>' +
+        '<div class="rangerow">' +
+          '<input class="datebox" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" id="rp-' + kind + '-from" aria-label="From date">' +
+          '<span class="to">to</span>' +
+          '<input class="datebox" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" id="rp-' + kind + '-to" aria-label="To date">' +
+          '<button class="btn-view" type="submit">VIEW DETAILS</button>' +
+        '</div></form>' +
+      '<section class="card is-hidden" id="result-' + view + '"><div class="recent__head"><span class="recent__icon">' + ico("chart", 17) + "</span>" +
+      "<div><h3>Result</h3><p>Season 2026-27 · saved entries</p></div></div>" +
+      '<div id="body-' + view + '"></div></section></section>';
+  }
+
+  function editFilter(kind) {
+    var s = val("filt-" + kind + "-season");
+    var m = val("filt-" + kind + "-monthYear");
+    return (db[kind] || []).filter(function (r) {
+      return (!s || r.season === s) && (!m || r.monthYear === m);
+    });
+  }
+
+  function isoFromDMY(v) {
+    var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(v || "").trim());
+    return m ? m[3] + "-" + m[2] + "-" + m[1] : String(v || "").trim();
+  }
+
+  function inRange(dateStr, from, to) {
+    var d = String(dateStr || "").slice(0, 10);
+    if (!d) return true;
+    var f = isoFromDMY(from), t = isoFromDMY(to);
+    if (f && d < f) return false;
+    if (t && d > t) return false;
+    return true;
+  }
+
+  /* ---------------- data tables ---------------- */
+  function masterRows(key) {
+    var m = MASTERS[key];
+    return tableHTML(db[key] || [], m.cols, "data-master-edit", true);
+  }
+
+  function entryRows(kind) {
+    var cols = kind === "paddy" ? [
+      { k: "sl", label: "Sl. No." },
+      { k: "season", label: "Season" },
+      { k: "monthYear", label: "Month & Year" },
+      { k: "lorry", label: "Lorry Number" },
+      { k: "bags", label: "Bags" },
+      { k: "netTonnes", label: "Net weight (t)" }
+    ] : [
+      { k: "sl", label: "Sl. No." },
+      { k: "monthYear", label: "Month & Year" },
+      { k: "billDate", label: "Bill Date", date: true },
+      { k: "lorry", label: "Lorry Number" },
+      { k: "variety", label: "Rice Variety" },
+      { k: "bags", label: "Bags" },
+      { k: "netTonnes", label: "Net weight (t)" }
+    ];
+    var rows = editFilter(kind).slice().sort(function (a, b) { return Number(b.sl) - Number(a.sl); });
+    var wrapClass = " wrap";
+    var head = cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("") + "<th></th>";
+    if (!rows.length) {
+      return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + '</tr></thead><tbody><tr><td class="empty" colspan="8">No entry yet. Use New Entry.</td></tr></tbody></table></div>';
+    }
+    var body = rows.map(function (r) {
+      return "<tr>" + cols.map(function (c) {
+        var v = c.date ? fmtDate(r[c.k]) : c.money ? money(r[c.k]) : esc(r[c.k]);
+        if (c.k === "net") v = num(r.net) + " kg";
+        return "<td>" + v + "</td>";
+      }).join("") +
+      '<td><button type="button" class="link" data-edit-row="' + esc(r.id) + '" data-kind="' + kind + '">Edit</button></td></tr>';
+    }).join("");
+    return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+
+  function reportGodown() {
+    var from = val("rp-godown-from"), to = val("rp-godown-to");
+    var names = (db.godown || []).map(function (g) { return g.name; });
+    (db.paddy || []).concat(db.rice || []).forEach(function (r) {
+      if (r.godown && names.indexOf(r.godown) === -1) names.push(r.godown);
+    });
+    var rows = names.map(function (name) {
+      var p = (db.paddy || []).filter(function (r) { return r.godown === name && inRange(r.date, from, to); });
+      var ri = (db.rice || []).filter(function (r) { return r.godown === name && inRange(r.date, from, to); });
+      var bags = p.concat(ri).reduce(function (s, r) { return s + Number(r.bags || 0); }, 0);
+      var last = p.concat(ri).map(function (r) { return r.date; }).sort().pop();
+      return { name: name, paddy: p.length, rice: ri.length, bags: bags, last: last };
+    });
+    if (from || to) rows = rows.filter(function (r) { return r.paddy + r.rice > 0; });
+    var head = "<th>Godown</th><th>Paddy entries</th><th>Rice entries</th><th>Total bags</th><th>Last entry</th>";
+    var body = rows.length ? rows.map(function (r) {
+      return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + r.paddy + "</td><td>" + r.rice + "</td><td>" + num(r.bags) + "</td><td>" + esc(fmtDate(r.last)) + "</td></tr>";
+    }).join("") : '<tr><td class="empty" colspan="5">No entry in this date range.</td></tr>';
+    return '<div class="table-wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+
+  function reportTruck() {
+    var from = val("rp-truck-from"), to = val("rp-truck-to");
+    var rows = (db.lorry || []).map(function (l) {
+      var p = (db.paddy || []).filter(function (r) { return r.lorry === l.name && inRange(r.date, from, to); });
+      var ri = (db.rice || []).filter(function (r) { return r.lorry === l.name && inRange(r.date, from, to); });
+      var all = p.concat(ri);
+      return {
+        name: l.name,
+        trips: all.length,
+        bags: all.reduce(function (s, r) { return s + Number(r.bags || 0); }, 0),
+        net: all.reduce(function (s, r) { return s + Number(r.net || 0); }, 0),
+        amount: all.reduce(function (s, r) { return s + Number(r.amount || 0); }, 0)
+      };
+    });
+    if (from || to) rows = rows.filter(function (r) { return r.trips > 0; });
+    var head = "<th>Lorry</th><th>Entries</th><th>Bags</th><th>Net weight</th><th>Amount</th>";
+    var body = rows.length ? rows.map(function (r) {
+      return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + r.trips + "</td><td>" + num(r.bags) + "</td><td>" + num(r.net) + " kg</td><td>" + money(r.amount) + "</td></tr>";
+    }).join("") : '<tr><td class="empty" colspan="5">No entry in this date range.</td></tr>';
+    return '<div class="table-wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+
+  function reportWaiting() {
+    var from = val("rp-waiting-from"), to = val("rp-waiting-to");
+    var rows = (db.waiting || []).filter(function (r) { return inRange(r.date, from, to); });
+    var head = "<th>Lorry</th><th>Mill / party</th><th>Godown</th><th>Bags</th><th>In time</th><th>Waiting</th>";
+    var body = rows.length ? rows.map(function (w) {
+      return "<tr><td><b>" + esc(w.lorry) + "</b></td><td>" + esc(w.mrm) + "</td><td>" + esc(w.godown) + "</td><td>" +
+        num(w.bags) + '</td><td class="mono">' + esc(w.inTime) + "</td><td>" + slot(w.minutes) + "</td></tr>";
+    }).join("") : '<tr><td class="empty" colspan="6">No lorry is waiting now.</td></tr>';
+    return '<div class="table-wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+
+  function renderTables() {
+    Object.keys(MASTERS).forEach(function (key) {
+      var box = document.getElementById("body-" + key);
+      if (box) box.innerHTML = masterRows(key);
+    });
+    ["paddy", "rice"].forEach(function (kind) {
+      var box = document.getElementById("body-edit-" + kind);
+      if (box) box.innerHTML = entryRows(kind);
+    });
+    var rg = document.getElementById("body-report-godown");
+    if (rg) rg.innerHTML = reportGodown();
+    var rt = document.getElementById("body-report-truck");
+    if (rt) rt.innerHTML = reportTruck();
+    var rw = document.getElementById("body-report-waiting");
+    if (rw) rw.innerHTML = reportWaiting();
+  }
+
+  /* ---------------- render ---------------- */
+  var viewsBox = document.getElementById("views");
+  var phone = document.getElementById("phone");
+  var sheet = document.getElementById("sheet");
+  var toastBox = document.getElementById("toast");
+  var toastTimer = 0;
+  var current = "home";
+
+  function toast(text) {
+    toastBox.textContent = text;
+    toastBox.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastBox.classList.remove("is-on"); }, 2600);
+  }
+
+  function build() {
+    viewsBox.innerHTML = homeView() +
+      Object.keys(MASTERS).map(masterView).join("") +
+      entryView("paddy") + entryView("rice") +
+      editView("paddy") + editView("rice") +
+      reportView("godown") + reportView("truck") + reportView("waiting");
+    renderTables();
+    show(current, true);
+  }
+
+  function fillSelect(id, list, blank) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var cur = el.value;
+    el.innerHTML = (blank ? '<option value="">' + esc(blank) + "</option>" : "") +
+      list.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("");
+    if (cur && list.indexOf(cur) > -1) el.value = cur;
+  }
+
+  function hideEl(id, hide) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle("is-hidden", !!hide);
+  }
+
+  function refreshFilterOptions() {
+    ["paddy", "rice"].forEach(function (kind) {
+      fillSelect("filt-" + kind + "-season", (db.season || []).map(function (s) { return s.name; }), "Select Season");
+      fillSelect("filt-" + kind + "-monthYear", SEASON_MONTHS, "Select Month & Year");
+    });
+  }
+
+  function refreshEntryOptions() {
+    var lorries = (db.lorry || []).map(function (l) { return l.name; });
+    var mills = (db.mrm || []).map(function (m) { return m.name; });
+    var godowns = (db.godown || []).map(function (g) { return g.name; });
+    ["paddy", "rice"].forEach(function (kind) {
+      var pre = "e-" + kind + "-";
+      fillSelect(pre + "lorry", lorries, "Select Lorry Number");
+      fillSelect(pre + "mrm", mills, "Select mill / party");
+      fillSelect(pre + "godown", godowns, "Select godown");
+      fillSelect(pre + "variety", kind === "paddy" ? PADDY_VARIETIES : RICE_VARIETIES, kind === "paddy" ? "Select Paddy Variety" : "Select Rice Variety");
+      fillSelect(pre + "deposit", RICE_DEPOSITS, "Select Deposit");
+      fillSelect(pre + "season", (db.season || []).map(function (s) { return s.name; }), "Select Season");
+      fillSelect(pre + "monthYear", SEASON_MONTHS, "Select Month & Year");
+    });
+  }
+
+  function show(name, quiet) {
+    if (!TITLES[name]) name = "home";
+    current = name;
+    if (name.indexOf("entry-") === 0) refreshEntryOptions();
+    if (name.indexOf("edit-") === 0) {
+      var ek = name.slice(5);
+      hideEl("result-edit-" + ek, true);
+      hideEl("edit-" + ek, true);
+      refreshFilterOptions();
+    }
+    if (name.indexOf("report-") === 0) hideEl("result-" + name, true);
+    Array.prototype.forEach.call(viewsBox.children, function (view) {
+      view.classList.toggle("is-on", view.id === "view-" + name);
+    });
+    document.getElementById("barTitle").textContent = TITLES[name];
+    document.querySelectorAll(".link-item").forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("data-view") === name);
+    });
+    if (!quiet) {
+      sheet.scrollTop = 0;
+      openMenu(false);
+      try { history.replaceState(null, "", "#" + name); } catch (e) {}
+    }
+  }
+
+  function openMenu(open) {
+    phone.classList.toggle("is-menu", open);
+    document.getElementById("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  /* ---------------- interactions ---------------- */
+  document.addEventListener("click", function (event) {
+    var nav = event.target.closest("[data-view]");
+    if (nav) {
+      event.preventDefault();
+      show(nav.getAttribute("data-view"));
+      return;
+    }
+    var edit = event.target.closest("[data-master-edit]");
+    if (edit) {
+      var id = edit.getAttribute("data-master-edit");
+      var form = edit.closest(".view").querySelector("form");
+      var key = form.getAttribute("data-master");
+      var row = (db[key] || []).filter(function (r) { return r.id === id; })[0];
+      if (!row) return;
+      form.setAttribute("data-editing", id);
+      MASTERS[key].fields.forEach(function (f) {
+        var el = document.getElementById("f-" + key + "-" + f.k);
+        if (el) el.value = row[f.k] || "";
+      });
+      document.getElementById("btn-" + key).textContent = "Update";
+      sheet.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    var rowEdit = event.target.closest("[data-edit-row]");
+    if (rowEdit) {
+      var kind = rowEdit.getAttribute("data-kind");
+      var record = (db[kind] || []).filter(function (r) { return r.id === rowEdit.getAttribute("data-edit-row"); })[0];
+      if (!record) return;
+      var formEl = document.getElementById("edit-" + kind);
+      formEl.setAttribute("data-editing", record.id);
+      ENTRY[kind].sections.forEach(function (s) {
+        s.fields.forEach(function (f) {
+          var el = document.getElementById("ed-" + kind + "-" + f.k);
+          if (el) el.value = record[f.k] == null ? "" : record[f.k];
+        });
+      });
+      document.getElementById("ebtn-" + kind).textContent = "Update entry";
+      hideEl("edit-" + kind, false);
+      toast("Entry " + record.sl + " is in the form. Press Update entry to save.");
+      formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var groupBtn = event.target.closest(".grp > button");
+    if (groupBtn) {
+      var grp = groupBtn.parentElement;
+      var open = grp.classList.toggle("is-open");
+      groupBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      groupBtn.querySelector(".plus").textContent = open ? "−" : "+";
+    }
+  });
+
+  document.getElementById("menuBtn").addEventListener("click", function () { openMenu(true); });
+  document.getElementById("closeBtn").addEventListener("click", function () { openMenu(false); });
+  document.getElementById("scrim").addEventListener("click", function () { openMenu(false); });
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function recalcEntry(kind) {}
+
+  function editCut(kind) {
+    var form = document.getElementById("edit-" + kind);
+    var id = form ? form.getAttribute("data-editing") : "";
+    var rec = (db[kind] || []).filter(function (r) { return r.id === id; })[0];
+    return rec ? Math.max(0, (Number(rec.moisture) || 0) - 17) : 0;
+  }
+
+  function recalcEdit(kind) {
+    var box = document.getElementById("ed-" + kind + "-amount");
+    if (!box) return;
+    var net = Number(val("ed-" + kind + "-net")) || 0;
+    var rate = Number(val("ed-" + kind + "-rate")) || 0;
+    var amount = Math.round((net * (1 - editCut(kind) / 100) / 100) * rate);
+    box.value = amount ? amount : "";
+  }
+
+  document.addEventListener("input", function (event) {
+    var form = event.target.closest("form");
+    if (!form) return;
+    if (form.id === "entry-paddy" || form.id === "entry-rice") recalcEntry(form.getAttribute("data-entry"));
+    if (form.id === "edit-paddy" || form.id === "edit-rice") recalcEdit(form.getAttribute("data-edit"));
+  });
+
+  function needsCheck(key, fields) {
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      var el = document.getElementById(key + f.k);
+      if (!el) continue;
+      var v = String(el.value || "").trim();
+      if (f.req && !v) { el.focus(); return "Write the " + f.label.toLowerCase() + "."; }
+      if (f.type === "email" && v && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) { el.focus(); return "Check the email id."; }
+      if (f.type === "tel" && v && v.replace(/\D/g, "").length < 10) { el.focus(); return "Mobile number needs 10 digits."; }
+      if (f.mode === "numeric" && v && !/^\d+(\.\d+)?$/.test(v)) { el.focus(); return f.label + " must be a number."; }
+    }
+    return "";
+  }
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (!form || !form.id) return;
+    event.preventDefault();
+
+    if (form.id.indexOf("filter-edit-") === 0) {
+      var fk = form.getAttribute("data-editfilter");
+      hideEl("result-edit-" + fk, false);
+      hideEl("edit-" + fk, true);
+      renderTables();
+      var n = editFilter(fk).length;
+      toast(n ? n + " entr" + (n === 1 ? "y" : "ies") + " found." : "No saved entry for this filter. Clear it to see all.");
+      return;
+    }
+
+    if (form.id.indexOf("filter-report-") === 0) {
+      var rk = form.getAttribute("data-repfilter");
+      hideEl("result-report-" + rk, false);
+      renderTables();
+      toast("Report ready. Change the dates and press VIEW DETAILS again to filter.");
+      return;
+    }
+
+    if (form.id.indexOf("form-master-") === 0) {
+      var key = form.getAttribute("data-master");
+      var fields = MASTERS[key].fields;
+      var msg = needsCheck("f-" + key + "-", fields);
+      if (msg) { toast(msg); return; }
+      var record = { id: form.getAttribute("data-editing") || uid(key.slice(0, 1)) };
+      fields.forEach(function (f) { record[f.k] = val("f-" + key + "-" + f.k); });
+      if (key === "mrm" || key === "godown" || key === "lorry") record.name = record.name.toUpperCase();
+      if (key === "mrm" && record.gst) record.gst = record.gst.toUpperCase();
+      var list = db[key];
+      var at = list.findIndex(function (r) { return r.id === record.id; });
+      var editing = !!form.getAttribute("data-editing");
+      if (at > -1) list[at] = record; else list.unshift(record);
+      saveDb();
+      form.removeAttribute("data-editing");
+      document.getElementById("btn-" + key).textContent = "Submit";
+      fields.forEach(function (f) {
+        var el = document.getElementById("f-" + key + "-" + f.k);
+        if (el) el.value = "";
+      });
+      renderTables();
+      toast(editing ? "Record updated. Tap the name in the table to edit again." : "Record saved. It is in the table below.");
+      return;
+    }
+
+    if (form.id === "entry-paddy" || form.id === "entry-rice") {
+      var kind = form.getAttribute("data-entry");
+      var efields = [];
+      ENTRY[kind].sections.forEach(function (s) { s.fields.forEach(function (f) { if (!f.readonly) efields.push(f); }); });
+      var bad = needsCheck("e-" + kind + "-", efields);
+      if (bad) { toast(bad); return; }
+      var entry = { id: uid(kind.slice(0, 2)), sl: nextSl() };
+      if (kind === "paddy") {
+        entry.season = val("e-paddy-season");
+        entry.monthYear = val("e-paddy-monthYear");
+        entry.inDate = val("e-paddy-inDate");
+        entry.unloadDate = val("e-paddy-unloadDate");
+        entry.issueMemo = val("e-paddy-issueMemo");
+        entry.acknowledgement = val("e-paddy-acknowledgement");
+        entry.lorry = val("e-paddy-lorry");
+        entry.receiptSource = val("e-paddy-receiptSource");
+        entry.billSource = val("e-paddy-billSource");
+        entry.variety = val("e-paddy-variety");
+        entry.bags = Number(val("e-paddy-bags")) || 0;
+        entry.netTonnes = Number(val("e-paddy-netTonnes")) || 0;
+        entry.moisture = Number(val("e-paddy-moisture")) || 0;
+        entry.gunnyNB = val("e-paddy-gunnyNB");
+        entry.gunnyONB = val("e-paddy-gunnyONB");
+        entry.gunnySS = val("e-paddy-gunnySS");
+        entry.gunnySWP = val("e-paddy-gunnySWP");
+        entry.date = entry.inDate;
+        entry.net = Math.round(entry.netTonnes * 1000);
+      } else {
+        ENTRY.rice.sections.forEach(function (s) {
+          s.fields.forEach(function (f) {
+            var v = val("e-rice-" + f.k);
+            entry[f.k] = f.mode ? (Number(v) || 0) : v;
+          });
+        });
+        entry.date = entry.billDate || todayISO();
+        entry.net = Math.round((Number(entry.netTonnes) || 0) * 1000);
+      }
+      db[kind].push(entry);
+      saveDb();
+      form.reset();
+      recalcEntry(kind);
+      renderTables();
+      toast("Entry saved. Sl. No. " + entry.sl + ". It is in Edit " + (kind === "paddy" ? "Paddy" : "Rice") + ".");
+      return;
+    }
+
+    if (form.id === "edit-paddy" || form.id === "edit-rice") {
+      var k2 = form.getAttribute("data-edit");
+      var id = form.getAttribute("data-editing");
+      if (!id) { toast("Tap a row in the table first."); return; }
+      var rec = db[k2].filter(function (r) { return r.id === id; })[0];
+      if (!rec) { toast("This entry is not found."); return; }
+      if (!val("ed-" + k2 + "-lorry")) { document.getElementById("ed-" + k2 + "-lorry").focus(); toast("Write the lorry number."); return; }
+      if (k2 === "paddy") {
+        ENTRY.paddy.sections.forEach(function (s) {
+          s.fields.forEach(function (f) {
+            var v = val("ed-paddy-" + f.k);
+            rec[f.k] = f.mode ? (Number(v) || 0) : v;
+          });
+        });
+        rec.date = rec.inDate || rec.date;
+        rec.net = Math.round((Number(rec.netTonnes) || 0) * 1000);
+      } else {
+        ENTRY.rice.sections.forEach(function (s) {
+          s.fields.forEach(function (f) {
+            var v = val("ed-rice-" + f.k);
+            rec[f.k] = f.mode ? (Number(v) || 0) : v;
+          });
+        });
+        rec.date = rec.billDate || rec.date;
+        rec.net = Math.round((Number(rec.netTonnes) || 0) * 1000);
+      }
+      saveDb();
+      form.removeAttribute("data-editing");
+      document.getElementById("ebtn-" + k2).textContent = "Update entry";
+      hideEl("edit-" + k2, true);
+      hideEl("result-edit-" + k2, false);
+      renderTables();
+      toast("Entry " + rec.sl + " updated.");
+    }
+  });
+
+  /* ---------------- start ---------------- */
+  build();
+  var start = (location.hash || "").replace("#", "");
+  if (TITLES[start]) show(start, true);
+})();
+</script>
+</body>
+</html>
