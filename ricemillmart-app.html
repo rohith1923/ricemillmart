@@ -106,8 +106,7 @@
     width: 280px;
     display: flex;
     flex-direction: column;
-    background: #fff;
-    box-shadow: inset -1px 0 0 #e3e6ea;
+    background: linear-gradient(180deg, #eaf1fb, #f4f6fa);
     overflow-y: auto;
     z-index: 30;
   }
@@ -166,48 +165,32 @@
   }
   .welcome__avatar svg { width: 36px; height: 36px; }
 
-  .side .menu { margin: 4px 0 0; gap: 0; }
-  .sd-link, .sd-grp > button {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 100%;
-    padding: 15px 18px;
-    border: 0;
-    border-bottom: 1px solid #f0f1f3;
-    background: #fff;
-    color: #2a2f3a;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .sd-link:hover, .sd-grp > button:hover { background: #f7f8fa; }
-  .sd-link.is-active { background: #eceef2; color: #111827; }
-  .sd-ico { flex: 0 0 auto; display: grid; place-items: center; color: #7c8594; }
-  .sd-link.is-active .sd-ico { color: #4b5563; }
-  .sd-txt { flex: 1; min-width: 0; }
-  .sd-grp > button .plus { font-size: 22px; font-weight: 400; line-height: 1; color: #7c8594; }
-  .side .sub { display: none; flex-direction: column; background: #fafbfc; border-bottom: 1px solid #f0f1f3; }
-  .side .sd-grp.is-open > .sub { display: flex; }
-  .side .sub a {
-    padding: 11px 18px 11px 54px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #4b5563;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .side .sub a:hover { background: #f0f2f5; }
-  .side .sub a.is-active { background: #f0f2f5; color: #d8232f; box-shadow: inset 3px 0 0 #e3202a; }
+  .side .menu { margin: 10px 10px 10px; gap: 8px; }
+  .side .m-home { padding: 11px 12px 11px 20px; }
+  .side .m-home .m-ico svg { width: 26px; height: 26px; }
+  .side .m-home .m-txt strong { font-size: 17px; }
+  .side .m-txt small { font-size: 10.5px; }
+  .side .m-group > button { padding: 11px 12px; gap: 10px; }
+  .side .m-group > button .m-ico svg { width: 26px; height: 26px; }
+  .side .m-group > button .m-txt strong { font-size: 15px; }
+  .side .m-group--master { padding: 6px; border-radius: 16px; }
+  .side .m-group--master > button { padding: 10px 12px; gap: 10px; }
+  .side .m-group--master > button .m-txt strong { font-size: 15.5px; }
+  .side .m-group--master > button .m-txt .m-sub { font-size: 11px; }
+  .side .m-group--master > .sub { padding: 8px 2px 2px; gap: 6px; }
+  .side .m-item { padding: 8px 9px; gap: 8px; border-radius: 12px; }
+  .side .m-item__ico { width: 40px; min-height: 36px; padding-right: 6px; }
+  .side .m-item__ico svg { width: 24px; height: 24px; }
+  .side .m-item__txt strong { font-size: 13px; }
+  .side .m-item__txt small { font-size: 10px; }
+  .side .m-item.is-active { box-shadow: 0 0 0 2px rgba(29, 95, 181, 0.35), 0 10px 18px -16px rgba(15, 35, 80, 0.65); }
+  .side .m-group:not(.m-group--master) > .sub { padding: 6px 4px 8px; }
+  .side .m-group:not(.m-group--master) > .sub a { padding: 9px 10px; font-size: 12.5px; }
   .side__foot {
     margin-top: auto;
-    padding: 14px 18px;
-    border-top: 1px solid #eef0f3;
+    padding: 12px 18px;
     font-size: 12px;
-    color: #6b7280;
+    color: #4b5563;
   }
 
   .sheet { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: 22px 24px 28px; background: #f1f2f4; }
@@ -1190,20 +1173,31 @@
   }
 
   function drawerMenu() {
-    function link(view, icon, title) {
-      return '<a class="sd-link link-item" data-view="' + view + '"><span class="sd-ico">' + ico(icon, 22) + '</span><span class="sd-txt">' + esc(title) + '</span></a>';
-    }
+    var chev = '<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
     function sub(view, label) { return '<a class="link-item" data-view="' + view + '">' + esc(label) + "</a>"; }
-    function grp(icon, title, links) {
-      return '<div class="grp sd-grp"><button type="button" aria-expanded="false">' +
-        '<span class="sd-ico">' + ico(icon, 22) + '</span><span class="sd-txt">' + esc(title) + '</span><span class="plus">+</span></button>' +
-        '<div class="sub">' + links.map(function (p) { return sub(p[0], p[1]); }).join("") + '</div></div>';
+    function item(view, cls, icon, title, note) {
+      return '<a class="m-item ' + cls + ' link-item" data-view="' + view + '">' +
+        '<span class="m-item__ico">' + isvg(icon) + '</span>' +
+        '<span class="m-item__txt"><strong>' + esc(title) + '</strong>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</span>' + chev + '</a>';
     }
-    return link("home", "home", "Home") +
-      grp("note", "Master", [["mrm", "MRM Master"], ["godown", "Godown / DPC Master"], ["lorry", "Lorry Master"], ["rate", "Rate Master"], ["season", "Season Master"]]) +
-      grp("list", "New Entry", [["entry-paddy", "Paddy Entry"], ["entry-rice", "Rice Entry"]]) +
-      grp("edit", "Edit", [["edit-paddy", "Paddy Entry"], ["edit-rice", "Rice Entry"]]) +
-      grp("chart", "Reports", [["report-godown", "Godown List"], ["report-truck", "Godown wise Truck Summary"], ["report-waiting", "Godown wise Waiting List"]]);
+    function row(list, icoCls, icon, title, note) {
+      return '<div class="grp m-group"><button type="button" aria-expanded="false">' +
+        '<span class="m-ico ' + icoCls + '">' + isvg(icon) + '</span>' +
+        '<span class="m-txt"><strong>' + esc(title) + '</strong><small>' + esc(note) + '</small></span>' + chev + '</button>' +
+        '<div class="sub">' + list.map(function (p) { return sub(p[0], p[1]); }).join("") + '</div></div>';
+    }
+    return '<a class="m-home link-item" data-view="home"><span class="m-ico">' + isvg(IC36.home) + '</span><span class="m-txt"><strong>Home</strong></span>' + chev + '</a>' +
+      '<div class="grp m-group m-group--master is-open"><button type="button" aria-expanded="true"><span class="m-ico">' + isvg(IC36.db) + '</span><span class="m-txt"><strong>Master</strong> <span class="m-sub">(Setup &amp; Configuration)</span></span>' + chev + '</button>' +
+        '<div class="sub">' +
+          item("mrm", "m-item--mrm", IC36.mill, "MRM Master", "Manage Rice Mill Details") +
+          item("godown", "m-item--godown", IC36.godown, "Godown / DPC Master", "Manage Godown & Storage Locations") +
+          item("lorry", "m-item--lorry", IC36.lorry, "Lorry Master", "Manage Lorry / Vehicle Details") +
+          item("rate", "m-item--rate", IC36.rate, "Rate Master", "Set Paddy, Rice & Other Rates") +
+          item("season", "m-item--season", IC36.cal, "Season Master", "Configure Milling Seasons") +
+        '</div></div>' +
+      row([["entry-paddy", "Paddy Entry"], ["entry-rice", "Rice Entry"]], "m-ico--new", IC36.doc, "New Entry", "Add New Transaction / Record") +
+      row([["edit-paddy", "Paddy Entry"], ["edit-rice", "Rice Entry"]], "m-ico--edit", IC36.pen, "Edit", "Modify Existing Records") +
+      row([["report-godown", "Godown List"], ["report-truck", "Godown wise Truck Summary"], ["report-waiting", "Godown wise Waiting List"]], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports");
   }
 
   function masterView(key) {
