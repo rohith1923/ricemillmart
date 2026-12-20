@@ -271,67 +271,98 @@
   .m-ico--edit { color: #1d5fb5; }
   .m-ico--rep { color: #2b8a4a; }
 
-  /* breadcrumb + title */
+  /* accent colors per screen, matched to the home menu cards */
+  .acc-gold { --acc: #ad6a15; --acc-bg: #fdf2dd; --acc-bg2: #fefaf2; --acc-line: #f2e0bd; --acc-ring: rgba(173, 106, 21, 0.16); }
+  .acc-blue { --acc: #2b6dbd; --acc-bg: #e6f0fc; --acc-bg2: #f5f9ff; --acc-line: #d2e2f7; --acc-ring: rgba(43, 109, 189, 0.16); }
+  .acc-green { --acc: #2c9954; --acc-bg: #e3f4e9; --acc-bg2: #f6fcf8; --acc-line: #ccebd7; --acc-ring: rgba(44, 153, 84, 0.16); }
+  .acc-red { --acc: #9d2035; --acc-bg: #fde8ea; --acc-bg2: #fff7f7; --acc-line: #f6d3d8; --acc-ring: rgba(157, 32, 53, 0.16); }
+  .acc-purple { --acc: #5943b2; --acc-bg: #ebe6fb; --acc-bg2: #f9f7ff; --acc-line: #dcd3f5; --acc-ring: rgba(89, 67, 178, 0.16); }
+
+  /* breadcrumb + page head */
   .crumbs {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin: 16px 18px 0;
-    font-size: 12.5px;
+    margin: 14px 16px 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e3eaf6;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--navy-500);
+    color: #3d4c69;
+    box-shadow: 0 10px 20px -18px rgba(15, 35, 80, 0.6);
   }
+  .crumbs svg { color: var(--acc, var(--navy-500)); }
   .crumbs .sep { color: #aeb8cb; }
-  .crumbs strong { color: var(--navy-700); }
-  .crumbs a { color: var(--navy-500); text-decoration: none; cursor: pointer; }
+  .crumbs strong { color: #0f1f3d; }
+  .crumbs a { color: var(--acc, var(--navy-500)); text-decoration: none; cursor: pointer; }
   .crumbs a:hover { text-decoration: underline; }
 
-  .title { display: flex; align-items: flex-start; gap: 10px; margin: 10px 18px 0; }
-  .title__mark {
-    flex: 0 0 auto;
-    width: 5px;
-    min-height: 30px;
-    align-self: stretch;
-    border-radius: 4px;
-    background: linear-gradient(var(--gold), #c4841a);
-  }
-  .title h2 {
-    margin: 0;
-    font-size: 25px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    color: var(--navy-900);
-  }
-  .title p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
-
-  .card {
-    margin: 14px 16px 0;
-    background: #fff;
+  .page-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 16px 0;
+    padding: 14px 16px;
     border-radius: 18px;
-    padding: 18px 16px 20px;
-    box-shadow: 0 16px 34px -26px rgba(16, 26, 44, 0.6);
+    background: linear-gradient(100deg, #10356f, #21519a);
+    color: #fff;
+    box-shadow: 0 16px 30px -22px rgba(10, 30, 70, 0.85);
   }
-
-  .sect { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #dfe6f2; }
-  .sect:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
-  .sect__head { display: flex; align-items: center; gap: 9px; margin-bottom: 2px; }
-  .step {
+  .page-head__ico {
     flex: 0 0 auto;
-    width: 24px;
-    height: 24px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
-    border-radius: 8px;
-    background: var(--gold-soft);
-    color: #a5730f;
-    font-size: 12px;
-    font-weight: 800;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--acc, #1c4f9e);
+    box-shadow: 0 8px 16px -12px rgba(5, 15, 40, 0.7);
   }
-  .sect__head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy-800); }
-  .sect__head p { margin: 1px 0 0; font-size: 11.5px; color: var(--muted); }
+  .page-head__ico svg { width: 30px; height: 30px; }
+  .page-head__txt { flex: 1; min-width: 0; }
+  .page-head h2 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.2; color: #fff; }
+  .page-head p { margin: 3px 0 0; font-size: 11.5px; line-height: 1.35; color: #cfe0ff; }
 
-  .field { display: block; margin-top: 16px; }
+  .card {
+    margin: 12px 16px 0;
+    background: #fff;
+    border: 1px solid #e3eaf6;
+    border-radius: 20px;
+    padding: 16px 14px 18px;
+    box-shadow: 0 18px 34px -26px rgba(15, 35, 80, 0.6);
+  }
+
+  .sect { margin-top: 18px; padding-top: 16px; border-top: 1px dashed #dfe6f2; }
+  .sect:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .sect__head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--acc-bg, #e6f0fc), var(--acc-bg2, #f5f9ff));
+    border: 1px solid var(--acc-line, #d2e2f7);
+  }
+  .sect__ico {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--acc-line, #d2e2f7);
+    color: var(--acc, #2b6dbd);
+  }
+  .sect__ico svg { width: 26px; height: 26px; }
+  .sect__head h3 { margin: 0; font-size: 15px; font-weight: 800; color: #0f1f3d; }
+  .sect__head p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.3; color: #3d4c69; }
+
+  .field { display: block; margin-top: 14px; }
   .field:first-of-type { margin-top: 0; }
   .field__label {
     display: flex;
@@ -340,25 +371,25 @@
     margin-bottom: 7px;
     font-size: 13.5px;
     font-weight: 700;
-    color: #26324a;
+    color: #0f1f3d;
   }
-  .field__label svg { color: var(--gold); }
+  .field__label svg { color: var(--acc, var(--gold)); }
   .req { color: #c0392b; }
   .field__box {
     position: relative;
     display: flex;
     align-items: center;
-    border: 1.5px solid #d8e0ec;
+    border: 1.5px solid #dbe3f0;
     border-radius: 12px;
     background: #fbfcfe;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .field__box:focus-within {
-    border-color: var(--navy-500);
-    box-shadow: 0 0 0 4px rgba(58, 90, 153, 0.12);
+    border-color: var(--acc, var(--navy-500));
+    box-shadow: 0 0 0 4px var(--acc-ring, rgba(58, 90, 153, 0.12));
     background: #fff;
   }
-  .field__box > svg { flex: 0 0 auto; margin-left: 12px; color: #8d99ad; }
+  .field__box > svg { flex: 0 0 auto; margin-left: 12px; color: var(--acc, #8d99ad); }
   .field__box input, .field__box textarea, .field__box select {
     width: 100%;
     border: 0;
@@ -386,18 +417,18 @@
     margin-top: 22px;
     padding: 14px 18px;
     border: 0;
-    border-radius: 12px;
-    background: linear-gradient(120deg, #2e4a86, #1c2c4c);
+    border-radius: 14px;
+    background: linear-gradient(100deg, #10356f, #21519a);
     color: #fff;
     font: inherit;
     font-size: 14.5px;
     font-weight: 700;
     letter-spacing: 0.02em;
     cursor: pointer;
-    box-shadow: 0 14px 26px -18px rgba(30, 47, 82, 0.9);
+    box-shadow: 0 14px 24px -16px rgba(10, 30, 70, 0.85);
   }
-  .submit:hover { background: linear-gradient(120deg, #375a9e, #22355a); }
-  .submit svg { color: var(--gold); }
+  .submit:hover { background: linear-gradient(100deg, #164182, #2a60b2); }
+  .submit svg { color: #f3c45a; }
 
   .btn-view {
     display: inline-flex;
@@ -406,8 +437,8 @@
     flex: 0 0 auto;
     padding: 11px 14px;
     border: 0;
-    border-radius: 8px;
-    background: linear-gradient(120deg, #2f92e8, #1565c0);
+    border-radius: 12px;
+    background: linear-gradient(100deg, #10356f, #21519a);
     color: #fff;
     font: inherit;
     font-size: 11.5px;
@@ -415,51 +446,55 @@
     letter-spacing: 0.04em;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow: 0 10px 20px -14px rgba(21, 101, 192, 0.9);
+    box-shadow: 0 10px 18px -12px rgba(10, 30, 70, 0.8);
   }
-  .btn-view:hover { background: linear-gradient(120deg, #42a0f0, #1976d2); }
+  .btn-view:hover { background: linear-gradient(100deg, #164182, #2a60b2); }
   .actrow { display: flex; justify-content: flex-end; margin-top: 18px; }
   .is-hidden { display: none !important; }
-  .rangelbl {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--navy-700);
-  }
   .rangerow { display: flex; align-items: center; gap: 6px; }
   .rangerow .datebox {
     flex: 1 1 0;
     min-width: 0;
     width: 100%;
-    padding: 9px 4px;
-    border: 1.5px solid #d8e0ec;
-    border-radius: 9px;
+    padding: 10px 6px;
+    border: 1.5px solid #dbe3f0;
+    border-radius: 12px;
     background: #fbfcfe;
     font: inherit;
     font-size: 10.5px;
     color: var(--ink);
   }
   .rangerow .datebox::placeholder { color: #9aa5b8; }
-  .rangerow .datebox:focus { outline: 0; border-color: var(--navy-500); background: #fff; }
+  .rangerow .datebox:focus { outline: 0; border-color: var(--acc, var(--navy-500)); box-shadow: 0 0 0 4px var(--acc-ring, rgba(58, 90, 153, 0.12)); background: #fff; }
   .rangerow .to { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); }
   .rangerow .btn-view { padding: 10px 10px; font-size: 11px; }
 
-  .recent__head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .recent__head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--acc-bg, #e6f0fc), var(--acc-bg2, #f5f9ff));
+    border: 1px solid var(--acc-line, #d2e2f7);
+  }
   .recent__icon {
     flex: 0 0 auto;
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    background: var(--gold-soft);
-    color: #a5730f;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--acc-line, #d2e2f7);
+    color: var(--acc, #2b6dbd);
   }
-  .recent h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy-800); }
-  .recent p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .recent__icon svg { width: 26px; height: 26px; }
+  .recent h3 { margin: 0; font-size: 15px; font-weight: 800; color: #0f1f3d; }
+  .recent p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.3; color: #3d4c69; }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .table-wrap { overflow-x: auto; border: 1px solid #e3eaf6; border-radius: 14px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
   .table-wrap table { font-size: 12px; }
   .table-wrap th, .table-wrap td { padding: 8px 4px; }
@@ -473,9 +508,9 @@
     font-size: 11px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #4c5b76;
-    background: #f3f6fc;
-    border-bottom: 1px solid var(--line);
+    color: var(--acc, #4c5b76);
+    background: var(--acc-bg, #f3f6fc);
+    border-bottom: 1px solid var(--acc-line, var(--line));
   }
   tbody td { padding: 11px 12px; border-bottom: 1px solid #eef2f8; color: #3c4760; }
   tbody tr:last-child td { border-bottom: 0; }
@@ -486,12 +521,12 @@
     padding: 0;
     font: inherit;
     font-weight: 700;
-    color: var(--navy-500);
+    color: var(--acc, var(--navy-500));
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;
   }
-  .link:hover { color: #22406f; }
+  .link:hover { color: #0f1f3d; }
   .empty { padding: 16px; text-align: center; color: var(--muted); font-size: 12.5px; }
 
   /* drawer */
@@ -1047,7 +1082,8 @@
 
   function heading(view) {
     var m = MASTERS[view];
-    return '<div class="title"><span class="title__mark" aria-hidden="true"></span><div><h2>' +
+    var st = VIEW_STYLE[view] || ["acc-blue", "doc"];
+    return '<div class="page-head"><span class="page-head__ico">' + isvg(IC36[st[1]]) + '</span><div class="page-head__txt"><h2>' +
       (m ? m.title : esc(TITLES[view] || "")) + "</h2><p>" + esc(m ? m.note : (SUB_NOTES[view] || "")) + "</p></div></div>";
   }
 
@@ -1127,10 +1163,18 @@
     chart: '<path d="M5 27V13h5v14M13.5 27V6.5h5V27M22 27V17h5v10"/><path d="M3.5 27h25"/>'
   };
 
+  function isvg(body, cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+
+  var VIEW_STYLE = {
+    mrm: ["acc-gold", "mill"], godown: ["acc-blue", "godown"], lorry: ["acc-green", "lorry"], rate: ["acc-red", "rate"], season: ["acc-purple", "cal"],
+    "entry-paddy": ["acc-gold", "doc"], "entry-rice": ["acc-gold", "doc"],
+    "edit-paddy": ["acc-blue", "pen"], "edit-rice": ["acc-blue", "pen"],
+    "report-godown": ["acc-green", "chart"], "report-truck": ["acc-green", "chart"], "report-waiting": ["acc-green", "chart"]
+  };
+
   function homeView() {
-    function isvg(body, cls) {
-      return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
-    }
     var chev = '<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
     function sub(view, label) { return '<a class="link-item" data-view="' + view + '">' + esc(label) + "</a>"; }
     function item(view, cls, icon, title, note) {
@@ -1164,12 +1208,13 @@
 
   function masterView(key) {
     var m = MASTERS[key];
+    var st = VIEW_STYLE[key] || ["acc-blue", "doc"];
     var fields = m.fields.map(function (f) { return fieldHTML(f, "f-" + key + "-" + f.k, ""); }).join("");
-    return '<section class="view" id="view-' + key + '">' + crumbs(key) + heading(key) +
+    return '<section class="view ' + st[0] + '" id="view-' + key + '">' + crumbs(key) + heading(key) +
       '<form class="card" id="form-master-' + key + '" data-master="' + key + '" novalidate>' + fields +
         '<button class="submit" type="submit">' + ico("check", 18) + '<span id="btn-' + key + '">Submit</span></button>' +
       "</form>" +
-      '<section class="card recent"><div class="recent__head"><span class="recent__icon">' + ico("clock", 17) + "</span>" +
+      '<section class="card recent"><div class="recent__head"><span class="recent__icon">' + isvg(IC36[st[1]]) + "</span>" +
         "<div><h3>Recent Updates</h3><p>For edit, tap the " + (key === "mrm" ? "MRM name" : key === "godown" ? "godown / DPC name" : key === "lorry" ? "lorry number" : key === "rate" ? "KM number" : "season name") + " in the table.</p></div></div>" +
         '<div id="body-' + key + '"></div></section></section>';
   }
@@ -1250,11 +1295,11 @@
         if (f2.k === "monthYear") f2.opts = SEASON_MONTHS;
         return fieldHTML(f2, "e-" + kind + "-" + f2.k, defaults[f2.k] || "");
       }).join("");
-      return '<div class="sect"><div class="sect__head"><span class="step">' + (si + 1) + "</span>" +
+      return '<div class="sect"><div class="sect__head"><span class="sect__ico">' + isvg(IC36.doc) + "</span>" +
         "<div><h3>" + esc(sec.name) + "</h3><p>" + esc(sec.hint) + "</p></div></div>" + fields + "</div>";
     }).join("");
 
-    return '<section class="view" id="view-' + view + '">' + crumbs(view) + heading(view) +
+    return '<section class="view ' + (VIEW_STYLE[view] || ["acc-gold", "doc"])[0] + '" id="view-' + view + '">' + crumbs(view) + heading(view) +
       '<form class="card" id="entry-' + kind + '" data-entry="' + kind + '" novalidate>' + sections +
         '<button class="submit" type="submit">' + ico("check", 18) + "Save entry</button>" +
       "</form></section>";
@@ -1279,14 +1324,16 @@
       { k: "season", label: "Season", type: "select", icon: "calendar", blank: "Select Season", opts: db.season.map(function (s) { return s.name; }) },
       { k: "monthYear", label: "Month & Year", type: "select", icon: "calendar", blank: "Select Month & Year", opts: SEASON_MONTHS }
     ].map(function (f) { return fieldHTML(f, "filt-" + kind + "-" + f.k, ""); }).join("");
-    return '<section class="view" id="view-' + view + '">' + crumbs(view) + heading(view) +
-      '<form class="card" id="filter-edit-' + kind + '" data-editfilter="' + kind + '" novalidate>' + filter +
+    return '<section class="view acc-blue" id="view-' + view + '">' + crumbs(view) + heading(view) +
+      '<form class="card" id="filter-edit-' + kind + '" data-editfilter="' + kind + '" novalidate>' +
+        '<div class="sect__head"><span class="sect__ico">' + isvg(IC36.cal) + "</span>" +
+        "<div><h3>Pick the period</h3><p>Select a season and a month, then press VIEW DETAILS.</p></div></div>" + filter +
         '<div class="actrow"><button class="btn-view" type="submit">VIEW DETAILS</button></div></form>' +
-      '<section class="card is-hidden" id="result-edit-' + kind + '"><div class="recent__head"><span class="recent__icon">' + ico("clock", 17) + "</span>" +
+      '<section class="card is-hidden" id="result-edit-' + kind + '"><div class="recent__head"><span class="recent__icon">' + isvg(IC36.pen) + "</span>" +
         "<div><h3>Saved " + (kind === "paddy" ? "Paddy" : "Rice") + " entries</h3><p>Latest first. Tap Edit to change a row.</p></div></div>" +
         '<div id="body-edit-' + kind + '"></div></section>' +
       '<form class="card is-hidden" id="edit-' + kind + '" data-edit="' + kind + '" novalidate>' +
-        '<div class="sect"><div class="sect__head"><span class="step">' + (kind === "paddy" ? "P" : "R") + "</span>" +
+        '<div class="sect"><div class="sect__head"><span class="sect__ico">' + isvg(IC36.pen) + "</span>" +
         "<div><h3>Edit entry</h3><p>Change the values and press Update entry.</p></div></div>" + entryFields(kind, "ed-" + kind + "-") + "</div>" +
         '<button class="submit" type="submit">' + ico("check", 18) + '<span id="ebtn-' + kind + '">Update entry</span></button>' +
       "</form></section>";
@@ -1294,16 +1341,17 @@
 
   function reportView(kind) {
     var view = "report-" + kind;
-    return '<section class="view" id="view-' + view + '">' + crumbs(view) + heading(view) +
+    return '<section class="view acc-green" id="view-' + view + '">' + crumbs(view) + heading(view) +
       '<form class="card" id="filter-' + view + '" data-repfilter="' + kind + '" novalidate>' +
-        '<label class="rangelbl" for="rp-' + kind + '-from">Date Range :</label>' +
+        '<div class="sect__head"><span class="sect__ico">' + isvg(IC36.cal) + "</span>" +
+        "<div><h3>Date Range</h3><p>Pick a start date and an end date.</p></div></div>" +
         '<div class="rangerow">' +
           '<input class="datebox" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" id="rp-' + kind + '-from" aria-label="From date">' +
           '<span class="to">to</span>' +
           '<input class="datebox" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" id="rp-' + kind + '-to" aria-label="To date">' +
           '<button class="btn-view" type="submit">VIEW DETAILS</button>' +
         '</div></form>' +
-      '<section class="card is-hidden" id="result-' + view + '"><div class="recent__head"><span class="recent__icon">' + ico("chart", 17) + "</span>" +
+      '<section class="card is-hidden" id="result-' + view + '"><div class="recent__head"><span class="recent__icon">' + isvg(IC36.chart) + "</span>" +
       "<div><h3>Result</h3><p>Season 2026-27 · saved entries</p></div></div>" +
       '<div id="body-' + view + '"></div></section></section>';
   }
