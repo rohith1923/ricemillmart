@@ -184,8 +184,7 @@
   .side .m-item__txt strong { font-size: 13px; }
   .side .m-item__txt small { font-size: 10px; }
   .side .m-item.is-active { box-shadow: 0 0 0 2px rgba(29, 95, 181, 0.35), 0 10px 18px -16px rgba(15, 35, 80, 0.65); }
-  .side .m-group:not(.m-group--master) > .sub { padding: 6px 4px 8px; }
-  .side .m-group:not(.m-group--master) > .sub a { padding: 9px 10px; font-size: 12.5px; }
+  .side .m-group:not(.m-group--master) > .sub { padding: 6px 0 2px; gap: 6px; }
   .side__foot {
     margin-top: auto;
     padding: 12px 18px;
@@ -327,7 +326,7 @@
     box-shadow: 0 14px 28px -24px rgba(15, 35, 80, 0.6);
     gap: 2px;
   }
-  .m-group:not(.m-group--master) > .sub a {
+  .m-group:not(.m-group--master) > .sub a:not(.m-item) {
     padding: 10px 12px;
     border-radius: 10px;
     font-size: 13.5px;
@@ -336,8 +335,8 @@
     text-decoration: none;
     cursor: pointer;
   }
-  .m-group:not(.m-group--master) > .sub a:hover { background: #eef3fc; }
-  .m-group:not(.m-group--master) > .sub a.is-active { background: #eef3fc; color: #12356f; box-shadow: inset 3px 0 0 var(--gold); }
+  .m-group:not(.m-group--master) > .sub a:not(.m-item):hover { background: #eef3fc; }
+  .m-group:not(.m-group--master) > .sub a:not(.m-item).is-active { background: #eef3fc; color: #12356f; box-shadow: inset 3px 0 0 var(--gold); }
 
   .m-item {
     padding: 11px 12px;
@@ -1168,11 +1167,11 @@
         '<span class="m-item__ico">' + isvg(icon) + '</span>' +
         '<span class="m-item__txt"><strong>' + esc(title) + '</strong>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</span>' + chev + '</a>';
     }
-    function row(list, icoCls, icon, title, note) {
+    function row(items, icoCls, icon, title, note) {
       return '<div class="grp m-group"><button type="button" aria-expanded="false">' +
         '<span class="m-ico ' + icoCls + '">' + isvg(icon) + '</span>' +
         '<span class="m-txt"><strong>' + esc(title) + '</strong><small>' + esc(note) + '</small></span>' + chev + '</button>' +
-        '<div class="sub">' + list.map(function (p) { return sub(p[0], p[1]); }).join("") + '</div></div>';
+        '<div class="sub">' + items.map(function (p) { return item(p[0], p[1], p[2], p[3], ""); }).join("") + '</div></div>';
     }
     return '<a class="m-home link-item" data-view="home"><span class="m-ico">' + isvg(IC36.home) + '</span><span class="m-txt"><strong>Home</strong></span>' + chev + '</a>' +
       '<div class="grp m-group m-group--master is-open"><button type="button" aria-expanded="true"><span class="m-ico">' + isvg(IC36.db) + '</span><span class="m-txt"><strong>Master</strong> <span class="m-sub">(Setup &amp; Configuration)</span></span>' + chev + '</button>' +
@@ -1183,9 +1182,9 @@
           item("rate", "m-item--rate", IC36.rate, "Rate Master", "Set Paddy, Rice & Other Rates") +
           item("season", "m-item--season", IC36.cal, "Season Master", "Configure Milling Seasons") +
         '</div></div>' +
-      row([["entry-paddy", "Paddy Entry"], ["entry-rice", "Rice Entry"]], "m-ico--new", IC36.doc, "New Entry", "Add New Transaction / Record") +
-      row([["edit-paddy", "Paddy Entry"], ["edit-rice", "Rice Entry"]], "m-ico--edit", IC36.pen, "Edit", "Modify Existing Records") +
-      row([["report-godown", "Godown List"], ["report-truck", "Godown wise Truck Summary"], ["report-waiting", "Godown wise Waiting List"]], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports");
+      row([["entry-paddy", "m-item--mrm", IC36.doc, "Paddy Entry"], ["entry-rice", "m-item--lorry", IC36.doc, "Rice Entry"]], "m-ico--new", IC36.doc, "New Entry", "Add New Transaction / Record") +
+      row([["edit-paddy", "m-item--godown", IC36.pen, "Paddy Entry"], ["edit-rice", "m-item--season", IC36.pen, "Rice Entry"]], "m-ico--edit", IC36.pen, "Edit", "Modify Existing Records") +
+      row([["report-godown", "m-item--godown", IC36.godown, "Godown List"], ["report-truck", "m-item--lorry", IC36.lorry, "Godown wise Truck Summary"], ["report-waiting", "m-item--rate", IC36.cal, "Godown wise Waiting List"]], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports");
   }
 
   function masterView(key) {
