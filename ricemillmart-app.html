@@ -546,39 +546,50 @@
     top: 0;
     bottom: 0;
     left: 0;
-    width: 292px;
+    width: 304px;
     max-width: 88%;
     z-index: 30;
-    padding: 14px 12px;
-    background: linear-gradient(180deg, #22365c, #14223b);
-    color: #e9eefb;
+    padding: 14px 12px 20px;
+    background: linear-gradient(180deg, #eaf1fb, #f4f6fa);
+    color: #0f1f3d;
     transform: translateX(-104%);
     transition: transform 0.22s ease;
     overflow-y: auto;
   }
   .phone.is-menu .drawer { transform: none; }
-  .drawer__top { display: flex; align-items: center; gap: 8px; padding: 6px 4px 10px; }
-  .drawer__logo { flex: 1; background: #fff; border-radius: 10px; padding: 8px 10px; }
+  .drawer__top { display: flex; align-items: center; gap: 8px; padding: 2px 2px 10px; }
+  .drawer__logo {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #e3eaf6;
+    border-radius: 14px;
+    padding: 8px 10px;
+    box-shadow: 0 12px 24px -20px rgba(15, 35, 80, 0.6);
+  }
   .drawer__logo img { display: block; width: 100%; height: auto; }
   .drawer__close {
     flex: 0 0 auto;
-    width: 32px;
-    height: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d6e0ee;
+    border-radius: 11px;
+    background: #fff;
+    color: #16274a;
     cursor: pointer;
   }
+  .drawer__close:hover { background: #eef3fc; }
   .drawer__user {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 8px 2px 14px;
-    padding: 10px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 4px 2px 10px;
+    padding: 9px 10px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e3eaf6;
+    box-shadow: 0 12px 24px -20px rgba(15, 35, 80, 0.6);
   }
   .drawer__avatar {
     width: 34px;
@@ -590,37 +601,22 @@
     color: #2b1a06;
     font-size: 12px;
     font-weight: 750;
+    box-shadow: 0 0 0 3px rgba(229, 165, 44, 0.25);
   }
-  .drawer__user strong { display: block; font-size: 12.5px; }
-  .drawer__user small { display: block; font-size: 10.5px; color: #a9b7d3; }
+  .drawer__user strong { display: block; font-size: 13px; color: #0f1f3d; }
+  .drawer__user small { display: block; font-size: 11px; color: #3d4c69; }
 
-  .nav { display: flex; flex-direction: column; gap: 2px; }
-  .nav a, .nav button {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    width: 100%;
-    padding: 11px 10px;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: #dbe4f5;
-    font: inherit;
-    font-size: 13.5px;
-    font-weight: 600;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .nav a:hover, .nav button:hover { background: rgba(255, 255, 255, 0.09); }
-  .nav svg { flex: 0 0 auto; color: #9db3dc; }
-  .nav .is-active { background: rgba(229, 165, 44, 0.16); color: #fff; box-shadow: inset 3px 0 0 var(--gold); }
-  .nav .is-active svg { color: var(--gold); }
-  .nav .plus { margin-left: auto; font-size: 16px; color: #9db3dc; }
-  .nav .sub { display: none; flex-direction: column; padding: 2px 0 6px 34px; }
-  .nav .grp.is-open .sub { display: flex; }
-  .nav .sub a { padding: 8px 10px; font-size: 12.5px; font-weight: 500; color: #b9c7e2; }
-  .nav .sub a.is-active { background: rgba(255, 255, 255, 0.12); color: #fff; box-shadow: none; }
+  .drawer .menu { margin: 8px 0 0; gap: 8px; }
+  .drawer .m-item { padding: 9px 10px; gap: 10px; }
+  .drawer .m-item__ico { width: 42px; min-height: 38px; padding-right: 8px; }
+  .drawer .m-item__ico svg { width: 26px; height: 26px; }
+  .drawer .m-item__txt strong { font-size: 14px; }
+  .drawer .m-home .m-txt strong { font-size: 17px; }
+  .drawer .m-txt small { font-size: 11px; }
+  .drawer .m-group--master > button { padding: 10px 12px; }
+  .drawer .m-group--master > button .m-txt strong { font-size: 16px; }
+  .drawer .m-group--master > .sub { padding: 8px 4px 2px; gap: 7px; }
+  .drawer .m-item.is-active { box-shadow: 0 0 0 2px rgba(29, 95, 181, 0.35), 0 10px 18px -16px rgba(15, 35, 80, 0.65); }
 
   .toast {
     position: absolute;
@@ -694,64 +690,7 @@
         </div>
       </div>
 
-      <nav class="nav">
-        <a class="link-item" data-view="home">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg>
-          Home
-        </a>
-
-        <div class="grp is-open">
-          <button type="button" aria-expanded="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
-            Master
-            <span class="plus" aria-hidden="true">−</span>
-          </button>
-          <div class="sub">
-            <a class="link-item" data-view="mrm">MRM Master</a>
-            <a class="link-item" data-view="godown">Godown / DPC Master</a>
-            <a class="link-item" data-view="lorry">Lorry Master</a>
-            <a class="link-item" data-view="rate">Rate Master</a>
-            <a class="link-item" data-view="season">Season Master</a>
-          </div>
-        </div>
-
-        <div class="grp">
-          <button type="button" aria-expanded="false">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10M14.5 9.5v10"/></svg>
-            New Entry
-            <span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sub">
-            <a class="link-item" data-view="entry-paddy">Paddy Entry</a>
-            <a class="link-item" data-view="entry-rice">Rice Entry</a>
-          </div>
-        </div>
-
-        <div class="grp">
-          <button type="button" aria-expanded="false">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M3.5 14.5h17"/></svg>
-            Edit
-            <span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sub">
-            <a class="link-item" data-view="edit-paddy">Paddy Entry</a>
-            <a class="link-item" data-view="edit-rice">Rice Entry</a>
-          </div>
-        </div>
-
-        <div class="grp">
-          <button type="button" aria-expanded="false">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m7 15 3-3.5 2.5 2.5L15 11l2.5 4"/><circle cx="9" cy="9" r="1.2"/></svg>
-            Reports
-            <span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="sub">
-            <a class="link-item" data-view="report-godown">Godown List</a>
-            <a class="link-item" data-view="report-truck">Godown wise Truck Summary</a>
-            <a class="link-item" data-view="report-waiting">Godown wise Waiting List</a>
-          </div>
-        </div>
-      </nav>
+      <nav class="menu" id="drawerNav" aria-label="Sections"></nav>
     </aside>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1204,6 +1143,34 @@
         row(["report-godown", "Godown List", "report-truck", "Godown wise Truck Summary"], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports") +
       '</nav>' +
     '</section>';
+  }
+
+  function drawerMenu() {
+    var chev = '<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+    function sub(view, label) { return '<a class="link-item" data-view="' + view + '">' + esc(label) + "</a>"; }
+    function item(view, cls, icon, title) {
+      return '<a class="m-item ' + cls + ' link-item" data-view="' + view + '">' +
+        '<span class="m-item__ico">' + isvg(icon) + '</span>' +
+        '<span class="m-item__txt"><strong>' + esc(title) + '</strong></span>' + chev + '</a>';
+    }
+    function row(list, icoCls, icon, title, note) {
+      return '<div class="grp m-group"><button type="button" aria-expanded="false">' +
+        '<span class="m-ico ' + icoCls + '">' + isvg(icon) + '</span>' +
+        '<span class="m-txt"><strong>' + esc(title) + '</strong><small>' + esc(note) + '</small></span>' + chev + '</button>' +
+        '<div class="sub">' + list.map(function (p) { return sub(p[0], p[1]); }).join("") + '</div></div>';
+    }
+    return '<a class="m-home link-item" data-view="home"><span class="m-ico">' + isvg(IC36.home) + '</span><span class="m-txt"><strong>Home</strong></span>' + chev + '</a>' +
+      '<div class="grp m-group m-group--master is-open"><button type="button" aria-expanded="true"><span class="m-ico">' + isvg(IC36.db) + '</span><span class="m-txt"><strong>Master</strong> <span class="m-sub">(Setup &amp; Configuration)</span></span>' + chev + '</button>' +
+        '<div class="sub">' +
+          item("mrm", "m-item--mrm", IC36.mill, "MRM Master") +
+          item("godown", "m-item--godown", IC36.godown, "Godown / DPC Master") +
+          item("lorry", "m-item--lorry", IC36.lorry, "Lorry Master") +
+          item("rate", "m-item--rate", IC36.rate, "Rate Master") +
+          item("season", "m-item--season", IC36.cal, "Season Master") +
+        '</div></div>' +
+      row([["entry-paddy", "Paddy Entry"], ["entry-rice", "Rice Entry"]], "m-ico--new", IC36.doc, "New Entry", "Add New Transaction / Record") +
+      row([["edit-paddy", "Paddy Entry"], ["edit-rice", "Rice Entry"]], "m-ico--edit", IC36.pen, "Edit", "Modify Existing Records") +
+      row([["report-godown", "Godown List"], ["report-truck", "Godown wise Truck Summary"], ["report-waiting", "Godown wise Waiting List"]], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports");
   }
 
   function masterView(key) {
@@ -1815,6 +1782,7 @@
   });
 
   /* ---------------- start ---------------- */
+  document.getElementById("drawerNav").innerHTML = drawerMenu();
   build();
   var start = (location.hash || "").replace("#", "");
   show(TITLES[start] ? start : "home", true);
