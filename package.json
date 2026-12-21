@@ -1,0 +1,11 @@
+{
+  "name": "ricemillmart",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RiceMillMart Godown Management - one-file HTML app and login page",
+  "scripts": {
+    "build": "npm run build:app && npm run build:login",
+    "build:app": "node tools/build-page.mjs tools/app-all.template.html ricemillmart-app.html",
+    "build:login": "node tools/build-login.mjs tools/login-page.template.html ricemillmart-login-page.html"
+  }
+}

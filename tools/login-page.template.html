@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cfe3ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RiceMillMart">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Sign in · RiceMillMart Godown</title>
+<style>
+  /* ==========================================================================
+     RiceMillMart Godown — sign in page
+     1. Base and colors
+     2. Page layout (sky, card, paddy picture)
+     3. Sign in form
+     4. Toast
+     5. Phone and iPhone rules
+     ========================================================================== */
+
+  /* ---------- 1. Base and colors ---------- */
+  :root {
+    --ink: #101a2c;
+    --ink-2: #3a4658;
+    --muted: #68748a;
+    --danger: #b4342a;
+    --danger-100: #fbeae8;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: #f3f5f9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button { font: inherit; }
+  h1, p { margin: 0; }
+
+  /* ---------- 2. Page layout ---------- */
+  .login-page { background: #eef3f6; }
+
+  .login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #cfe3ee 0%, #e8f0f3 34%, #ffffff 64%, #ffffff 100%);
+  }
+
+  .login__sky {
+    flex: 0 0 auto;
+    height: 11vh;
+    max-height: 104px;
+    background: linear-gradient(180deg, #bfdbe9 0%, #dcecf3 70%, #e8f0f3 100%);
+  }
+
+  .login__main {
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 16px;
+    padding: 6px 18px 34px;
+  }
+
+  .login__card {
+    width: 100%;
+    max-width: 452px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px 30px 24px;
+    border: 1px solid #e3e9ef;
+    box-shadow: 0 28px 60px -34px rgba(18, 42, 62, 0.55), 0 2px 6px rgba(18, 42, 62, 0.06);
+  }
+
+  .login__logo { display: block; width: 100%; max-width: 268px; height: auto; }
+
+  .login__card h1 {
+    margin-top: 22px;
+    font-size: 19.5px;
+    line-height: 1.35;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    color: #12306b;
+  }
+
+  /* A photo band at the very bottom of the page. */
+  .login__paddy {
+    flex: 0 0 auto;
+    height: clamp(120px, 20vh, 210px);
+    background: url("{{PADDY_BG}}") center 45% / cover no-repeat;
+  }
+
+  /* ---------- 3. Sign in form ---------- */
+  .login__form { margin-top: 16px; display: grid; }
+
+  .login__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 2px 13px;
+    border-bottom: 1.6px solid #e4e9ef;
+    transition: border-color 0.15s ease;
+  }
+  .login__field:focus-within { border-bottom-color: #2e5fb0; }
+
+  .login__ico { color: #5b6773; display: grid; place-items: center; flex: 0 0 auto; }
+  .login__field:focus-within .login__ico { color: #2e5fb0; }
+
+  /* The label is for screen readers only. The placeholder shows the text. */
+  .login__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .login__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 38px 0 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15.5px;
+    color: #16233a;
+  }
+  .login__input::placeholder { color: #9aa7b3; }
+
+  .login__eye {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #94a1ad;
+    cursor: pointer;
+  }
+  .login__eye:hover { background: #f1f5f8; color: #16233a; }
+
+  .login__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    margin-top: 26px;
+    border: 0;
+    border-radius: 7px;
+    background: #e2453b;
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 14px 26px -16px rgba(226, 69, 59, 0.9);
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .login__submit:hover { background: #cc382f; }
+  .login__submit:active { transform: translateY(1px); }
+  .login__submit:focus-visible { outline: 3px solid rgba(226, 69, 59, 0.35); outline-offset: 2px; }
+  .login__submit[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+  .login__error { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--danger-100); color: var(--danger); font-size: 13px; font-weight: 550; overflow-wrap: anywhere; }
+  .login__form .login__error { margin-top: 16px; }
+
+  .login__demo { margin-top: 18px; text-align: center; font-size: 12px; color: var(--muted); }
+  .login__demo b { color: var(--ink-2); font-weight: 700; }
+  .login__foot { text-align: center; font-size: 11.5px; letter-spacing: 0.02em; color: #8b98a5; }
+
+  /* ---------- 4. Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: #0f1a30;
+    color: #e9eefa;
+    font-size: 13.5px;
+    box-shadow: 0 1px 2px rgba(16, 26, 44, 0.05), 0 16px 34px -20px rgba(16, 26, 44, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 90;
+    max-width: min(92vw, 460px);
+  }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 5. Phone and iPhone rules ---------- */
+  .login { min-height: 100vh; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .login__main {
+    padding: 6px max(18px, env(safe-area-inset-right)) 34px max(18px, env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .login__card { max-width: min(452px, 100%); min-width: 0; overflow-wrap: anywhere; }
+  .login__foot { max-width: 100%; min-width: 0; }
+  .login__form { grid-template-columns: minmax(0, 1fr); }
+  .login__field { min-width: 0; }
+  .login__input { font-size: 16px; }
+  .login__submit, .login__eye { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  @media (max-width: 760px) {
+    body { font-size: 14.5px; }
+  }
+
+  @media (max-width: 1024px) {
+    .login__main { padding: 4px max(14px, env(safe-area-inset-right)) 26px max(14px, env(safe-area-inset-left)); }
+    .login__card { padding: 24px 20px 20px; border-radius: 16px; }
+    .login__card h1 { font-size: 18px; margin-top: 18px; }
+    .login__logo { max-width: 232px; }
+    .login__submit { height: 50px; margin-top: 22px; }
+    .login__paddy { height: 140px; }
+    .login__eye { width: 44px; height: 44px; }
+    .login__input { padding-right: 48px; }
+  }
+</style>
+</head>
+<body class="login-page">
+<main class="login">
+  <div class="login__sky" aria-hidden="true"></div>
+
+  <div class="login__main">
+    <section class="login__card">
+      <img class="login__logo" src="{{LOGO}}" width="300" height="83" alt="RiceMillMart — Buy & Sell Rice Mill Machineries">
+
+      <h1>Rice Mill Godown Management System</h1>
+
+      <form class="login__form" id="login-form" novalidate>
+        <div class="login__field">
+          <span class="login__ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <label class="login__label" for="username">Username</label>
+          <input class="login__input" id="username" name="username" type="text" autocomplete="username" placeholder="Username" required>
+        </div>
+
+        <div class="login__field">
+          <span class="login__ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <label class="login__label" for="password">Password</label>
+          <input class="login__input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+          <button class="login__eye" type="button" data-reveal="password" aria-label="Show password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </div>
+
+        <button class="login__submit" type="submit">Sign in</button>
+      </form>
+
+      <p class="login__demo">Demo login: <b>admin</b> / admin123 &nbsp;·&nbsp; <b>keeper</b> / keeper123</p>
+    </section>
+
+    <p class="login__foot">Rice Mill Godown Management · Season 2026-27 · Your data is saved in this browser.</p>
+  </div>
+
+  <div class="login__paddy" aria-hidden="true"></div>
+</main>
+<script>
+/* RiceMillMart Godown — sign in page.
+   This file holds only the sign in screen.
+   A good sign in saves a small session in this browser. */
+(function () {
+  "use strict";
+
+  /* ---------- 1. Users ---------- */
+  var USERS = [
+    { username: "admin", password: "admin123", name: "Arun Kumar", role: "Godown keeper" },
+    { username: "keeper", password: "keeper123", name: "Suresh", role: "Gate keeper" }
+  ];
+  var SESSION_KEY = "rmm.session";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- 2. Session (saved in this browser) ---------- */
+  function saveSession(user) {
+    var safe = { username: user.username, name: user.name, role: user.role };
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(safe)); } catch (e) { /* storage is blocked */ }
+    return safe;
+  }
+
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* storage is blocked */ }
+  }
+
+  /* Return the user when the name and the password match. */
+  function login(username, password) {
+    var name = String(username || "").trim().toLowerCase();
+    var found = USERS.filter(function (u) {
+      return u.username.toLowerCase() === name && u.password === password;
+    })[0];
+    return found ? saveSession(found) : null;
+  }
+
+  /* ---------- 3. Toast (small message at the bottom) ---------- */
+  var toastEl = null;
+  var toastTimer = 0;
+
+  function toast(message) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = message;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2600);
+  }
+
+  /* ---------- 4. Eye button: show or hide the password ---------- */
+  document.querySelectorAll("[data-reveal]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = $(btn.getAttribute("data-reveal"));
+      if (!input) return;
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  });
+
+  /* ---------- 5. Sign in form ---------- */
+  var form = $("login-form");
+  if (!form) return;
+
+  clearSession();   // a fresh visit starts signed out
+
+  var errorEl = document.createElement("p");
+  errorEl.className = "login__error";
+  errorEl.hidden = true;
+  var submit = form.querySelector('button[type="submit"]');
+  if (submit) form.insertBefore(errorEl, submit);
+
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (submit && submit.disabled) return;
+    errorEl.hidden = true;
+
+    var username = $("username").value.trim();
+    var password = $("password").value;
+    if (!username || !password) {
+      showError("Enter your username and password.");
+      return;
+    }
+    if (!login(username, password)) {
+      showError("Wrong username or password. Use admin / admin123.");
+      return;
+    }
+
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Signing in…";
+    }
+    setTimeout(function () {
+      toast("Signed in. This file shows the login page only.");
+      if (submit) { submit.disabled = false; submit.textContent = "Sign in"; }
+    }, 350);
+  });
+})();
+</script>
+</body>
+</html>
