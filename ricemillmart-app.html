@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rice Mill Godown Management · One file</title>
 <style>
+  /* ==========================================================================
+     Rice Mill Godown Management — one file app
+     1. Base and colors
+     2. Top bar
+     3. Sidebar (welcome card, menu, footer)
+     4. Menu cards (Home, Master, New Entry, Edit, Reports)
+     5. Page sheet and panel
+     6. Crumbs, page head and section heads
+     7. Form fields and buttons
+     8. Tables
+     9. Scrim, toast and mobile view
+     ========================================================================== */
+
+  /* ---------- 1. Base and colors ---------- */
   :root {
     --navy-900: #0f1a30;
     --navy-800: #16233d;
@@ -40,6 +54,7 @@
     background: #f1f2f4;
   }
 
+  /* ---------- 2. Top bar ---------- */
   .bar {
     flex: 0 0 auto;
     display: grid;
@@ -99,6 +114,7 @@
   }
   .bar__out:hover { background: rgba(255, 255, 255, 0.15); }
 
+  /* ---------- 3. Sidebar ---------- */
   .body { flex: 1; min-height: 0; display: flex; position: relative; }
 
   .side {
@@ -124,6 +140,8 @@
     color: #222;
     cursor: pointer;
   }
+
+  /* Welcome card at the top of the sidebar */
   .welcome {
     position: relative;
     flex: 0 0 auto;
@@ -165,6 +183,14 @@
   }
   .welcome__avatar svg { width: 36px; height: 36px; }
 
+  .side__foot {
+    margin-top: auto;
+    padding: 12px 18px;
+    font-size: 12px;
+    color: #4b5563;
+  }
+
+  /* Menu size inside the sidebar */
   .side .menu { margin: 12px 12px 12px; gap: 9px; }
   .side .m-home { padding: 12px 12px 12px 20px; }
   .side .m-home .m-ico svg { width: 26px; height: 26px; }
@@ -187,70 +213,11 @@
   .side .m-item .m-chev { width: 16px; height: 16px; }
   .side .m-item.is-active { box-shadow: 0 0 0 2px rgba(29, 95, 181, 0.35), 0 10px 18px -16px rgba(15, 35, 80, 0.65); }
   .side .m-group:not(.m-group--master) > .sub { padding: 6px 0 2px; gap: 6px; }
-  @media (min-width: 901px) {
-    .panel form.card { max-width: 720px; }
-  }
-  .side__foot {
-    margin-top: auto;
-    padding: 12px 18px;
-    font-size: 12px;
-    color: #4b5563;
-  }
 
-  .sheet { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: 22px 24px 28px; background: #f1f2f4; }
-  .panel {
-    min-height: 100%;
-    padding: 22px 28px 30px;
-    background: #fff;
-    border-radius: 2px;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
-  }
-
-  .view { display: none; }
-  .view.is-on { display: block; }
-
-  /* home */
-  .who {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 14px 16px 0;
-    padding: 14px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(229, 165, 44, 0.16), rgba(58, 90, 153, 0.35));
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 12px 26px -22px rgba(16, 26, 44, 0.8);
-  }
-  .avatar {
-    flex: 0 0 auto;
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--gold);
-    color: #2b1a06;
-    font-size: 14px;
-    font-weight: 750;
-    box-shadow: 0 0 0 3px rgba(229, 165, 44, 0.25);
-  }
-  .who strong { display: block; font-size: 14.5px; }
-  .who small { display: block; font-size: 11.5px; color: #46516a; }
-  .live {
-    margin-left: auto;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #1f7a4d;
-    background: #e8f4ec;
-    border-radius: 999px;
-    padding: 4px 9px;
-  }
-
-  /* home menu, matched to the design image */
+  /* ---------- 4. Menu cards ---------- */
   .menu { margin: 14px 12px 0; display: flex; flex-direction: column; gap: 10px; }
   .panel .menu { margin: 4px 0 0; }
+
   .m-home, .m-group > button, .m-item {
     display: flex;
     align-items: center;
@@ -262,6 +229,8 @@
     cursor: pointer;
     box-sizing: border-box;
   }
+
+  /* Home card */
   .m-home {
     position: relative;
     padding: 15px 16px 15px 24px;
@@ -281,6 +250,7 @@
     border-radius: 5px;
     background: linear-gradient(180deg, #efbf48, #d89b1e);
   }
+
   .m-ico { flex: 0 0 auto; display: grid; place-items: center; color: #1c4f9e; }
   .m-home .m-ico svg, .m-group > button .m-ico svg { width: 30px; height: 30px; }
   .m-txt { flex: 1; min-width: 0; }
@@ -289,9 +259,9 @@
   .m-home .m-txt strong { font-size: 19px; }
   .m-sub { font-size: 13.5px; font-weight: 500; color: #e6efff; }
   .m-chev { flex: 0 0 auto; width: 20px; height: 20px; color: #16274a; transition: transform 0.2s ease; }
-  .m-group--master > button .m-chev { color: #dbe7ff; }
   .m-group.is-open > button .m-chev { transform: rotate(-90deg); }
 
+  /* White group card: New Entry, Edit, Reports */
   .m-group > button {
     padding: 14px 16px;
     border: 1px solid #e3eaf6;
@@ -300,6 +270,12 @@
     color: #0f1f3d;
     box-shadow: 0 14px 28px -24px rgba(15, 35, 80, 0.6);
   }
+  .m-group:not(.m-group--master).is-open > button { border-radius: 16px 16px 0 0; }
+  .m-ico--new { color: #c8952b; }
+  .m-ico--edit { color: #1d5fb5; }
+  .m-ico--rep { color: #2b8a4a; }
+
+  /* Navy group card: Master (Setup & Configuration) */
   .m-group--master {
     background: #fff;
     border: 1px solid #e3eaf6;
@@ -314,11 +290,12 @@
     background: linear-gradient(100deg, #10356f, #21519a);
     box-shadow: 0 10px 18px -14px rgba(10, 30, 70, 0.8);
   }
+  .m-group--master > button .m-chev { color: #dbe7ff; }
   .m-group--master > button .m-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
   .m-group--master > button .m-txt strong { font-size: 17.5px; color: #fff; }
   .m-group--master > button .m-ico { color: #fff; }
-  .m-group:not(.m-group--master).is-open > button { border-radius: 16px 16px 0 0; }
 
+  /* Sub links of a group card */
   .menu .sub { display: none; flex-direction: column; }
   .menu .grp.is-open > .sub { display: flex; }
   .m-group--master > .sub { padding: 10px 6px 4px; gap: 8px; }
@@ -343,6 +320,7 @@
   .m-group:not(.m-group--master) > .sub a:not(.m-item):hover { background: #eef3fc; }
   .m-group:not(.m-group--master) > .sub a:not(.m-item).is-active { background: #eef3fc; color: #12356f; box-shadow: inset 3px 0 0 var(--gold); }
 
+  /* Pastel link card inside a group (used in the sidebar) */
   .m-item {
     padding: 11px 12px;
     border-radius: 14px;
@@ -374,18 +352,28 @@
   .m-item--rate .m-item__ico, .m-item--rate .m-chev { color: #9d2035; }
   .m-item--season { background: linear-gradient(100deg, #ebe6fb, #f9f7ff); border-color: #dcd3f5; }
   .m-item--season .m-item__ico, .m-item--season .m-chev { color: #5943b2; }
-  .m-ico--new { color: #c8952b; }
-  .m-ico--edit { color: #1d5fb5; }
-  .m-ico--rep { color: #2b8a4a; }
 
-  /* accent colors per screen, matched to the home menu cards */
+  /* ---------- 5. Page sheet and panel ---------- */
+  .sheet { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: 22px 24px 28px; background: #f1f2f4; }
+  .panel {
+    min-height: 100%;
+    padding: 22px 28px 30px;
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+  }
+
+  .view { display: none; }
+  .view.is-on { display: block; }
+
+  /* One color set per screen, matched to the home menu cards */
   .acc-gold { --acc: #ad6a15; --acc-bg: #fdf2dd; --acc-bg2: #fefaf2; --acc-line: #f2e0bd; --acc-ring: rgba(173, 106, 21, 0.16); }
   .acc-blue { --acc: #2b6dbd; --acc-bg: #e6f0fc; --acc-bg2: #f5f9ff; --acc-line: #d2e2f7; --acc-ring: rgba(43, 109, 189, 0.16); }
   .acc-green { --acc: #2c9954; --acc-bg: #e3f4e9; --acc-bg2: #f6fcf8; --acc-line: #ccebd7; --acc-ring: rgba(44, 153, 84, 0.16); }
   .acc-red { --acc: #9d2035; --acc-bg: #fde8ea; --acc-bg2: #fff7f7; --acc-line: #f6d3d8; --acc-ring: rgba(157, 32, 53, 0.16); }
   .acc-purple { --acc: #5943b2; --acc-bg: #ebe6fb; --acc-bg2: #f9f7ff; --acc-line: #dcd3f5; --acc-ring: rgba(89, 67, 178, 0.16); }
 
-  /* breadcrumb + page head */
+  /* ---------- 6. Crumbs, page head and section heads ---------- */
   .crumbs {
     display: flex;
     align-items: center;
@@ -395,33 +383,23 @@
     font-weight: 600;
     color: #2563a8;
   }
-  .crumbs svg { display: none; }
   .crumbs .sep { display: inline; color: #6b7280; }
   .crumbs strong { font-weight: 600; color: #2563a8; }
   .crumbs a { color: #2563a8; text-decoration: none; cursor: pointer; }
   .crumbs a:hover { text-decoration: underline; }
 
-  .page-head {
-    margin: 0 0 4px;
-    padding: 8px 0 0;
-  }
-  .page-head__ico { display: none; }
+  .page-head { margin: 0 0 4px; padding: 8px 0 0; }
   .page-head h2 { margin: 0; font-size: 30px; font-weight: 800; line-height: 1.2; color: #e3202a; }
   .page-head p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #6b7280; }
 
-  .card {
-    margin: 16px 0 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    box-shadow: none;
-  }
+  .card { margin: 16px 0 0; background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
   .card.recent { margin-top: 24px; padding-top: 20px; border-top: 1px solid #eceef2; }
 
   .sect { margin-top: 18px; padding-top: 16px; border-top: 1px dashed #dfe6f2; }
   .sect:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
-  .sect__head {
+
+  /* Colored strip above a form or a table ("Paddy entry", "Recent Updates", ...) */
+  .sect__head, .recent__head {
     display: flex;
     align-items: center;
     gap: 11px;
@@ -431,7 +409,7 @@
     background: linear-gradient(100deg, var(--acc-bg, #e6f0fc), var(--acc-bg2, #f5f9ff));
     border: 1px solid var(--acc-line, #d2e2f7);
   }
-  .sect__ico {
+  .sect__ico, .recent__icon {
     flex: 0 0 auto;
     width: 40px;
     height: 40px;
@@ -442,10 +420,11 @@
     border: 1px solid var(--acc-line, #d2e2f7);
     color: var(--acc, #2b6dbd);
   }
-  .sect__ico svg { width: 26px; height: 26px; }
-  .sect__head h3 { margin: 0; font-size: 15px; font-weight: 800; color: #0f1f3d; }
-  .sect__head p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.3; color: #3d4c69; }
+  .sect__ico svg, .recent__icon svg { width: 26px; height: 26px; }
+  .sect__head h3, .recent h3 { margin: 0; font-size: 15px; font-weight: 800; color: #0f1f3d; }
+  .sect__head p, .recent p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.3; color: #3d4c69; }
 
+  /* ---------- 7. Form fields and buttons ---------- */
   .field { display: block; margin-top: 16px; }
   .field:first-of-type { margin-top: 0; }
   .field__label {
@@ -536,6 +515,8 @@
   .btn-view:hover { background: linear-gradient(100deg, #164182, #2a60b2); }
   .actrow { display: flex; justify-content: flex-end; margin-top: 18px; }
   .is-hidden { display: none !important; }
+
+  /* Date range row in the reports */
   .rangerow { display: flex; align-items: center; gap: 6px; }
   .rangerow .datebox {
     flex: 1 1 0;
@@ -554,31 +535,7 @@
   .rangerow .to { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); }
   .rangerow .btn-view { padding: 10px 10px; font-size: 11px; }
 
-  .recent__head {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 14px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: linear-gradient(100deg, var(--acc-bg, #e6f0fc), var(--acc-bg2, #f5f9ff));
-    border: 1px solid var(--acc-line, #d2e2f7);
-  }
-  .recent__icon {
-    flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: #fff;
-    border: 1px solid var(--acc-line, #d2e2f7);
-    color: var(--acc, #2b6dbd);
-  }
-  .recent__icon svg { width: 26px; height: 26px; }
-  .recent h3 { margin: 0; font-size: 15px; font-weight: 800; color: #0f1f3d; }
-  .recent p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.3; color: #3d4c69; }
-
+  /* ---------- 8. Tables ---------- */
   .table-wrap { overflow-x: auto; border: 1px solid #e3eaf6; border-radius: 14px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
   .table-wrap table { font-size: 12px; }
@@ -614,7 +571,7 @@
   .link:hover { color: #0f1f3d; }
   .empty { padding: 16px; text-align: center; color: var(--muted); font-size: 12.5px; }
 
-  /* mobile menu scrim */
+  /* ---------- 9. Scrim, toast and mobile view ---------- */
   .scrim {
     position: absolute;
     inset: 0;
@@ -646,6 +603,10 @@
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
   .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 901px) {
+    .panel form.card { max-width: 720px; }
+  }
 
   @media (max-width: 900px) {
     .bar { grid-template-columns: auto 1fr auto; gap: 10px; min-height: 62px; padding: 8px 12px; }
@@ -722,28 +683,44 @@
 (function () {
   "use strict";
 
-  /* ---------------- storage ---------------- */
-  var DB_KEY = "rmm.onefile.v3";
+  /* =====================================================================
+     1. Small helpers
+     ===================================================================== */
 
-  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var DB_KEY = "rmm.onefile.v3";          // key for the saved data in this browser
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  /* "2026-12-12" -> "12 Dec 2026" */
   function fmtDate(iso) {
     if (!iso) return "—";
     var p = String(iso).split("-");
     if (p.length !== 3) return iso;
     return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
   }
+
+  /* 1234 -> "₹1,234" */
   function money(n) {
     var v = Number(n);
     if (!isFinite(v)) v = 0;
     return "₹" + Math.round(v).toLocaleString("en-IN");
   }
+
+  /* 1234 -> "1,234" */
   function num(n) {
     var v = Number(n);
     if (!isFinite(v)) v = 0;
     return v.toLocaleString("en-IN");
   }
+
+  /* 320 -> "5 h 20 m" */
   function slot(minutes) {
     var m = Math.max(0, Math.round(Number(minutes) || 0));
     var h = Math.floor(m / 60);
@@ -752,24 +729,29 @@
     if (h) return h + " h";
     return r + " m";
   }
+
+  /* Make a text safe to put inside HTML. */
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
+
+  /* A short unique id, for example "pa-l3x9k17". */
   function uid(prefix) {
     return prefix + "-" + Date.now().toString(36) + Math.floor(Math.random() * 1000);
   }
 
-  function mkPaddy(sl, date, season, lorry, mrm, godown, variety, bags, gross, tare, moist, rate) {
-    var net = gross - tare;
-    var cut = Math.max(0, moist - 17);
-    return {
-      id: "pa-" + sl, sl: sl, date: date, season: season, lorry: lorry, mrm: mrm, godown: godown,
-      variety: variety, bags: bags, gross: gross, tare: tare, net: net, moisture: moist, rate: rate,
-      amount: Math.round((net * (1 - cut / 100) / 100) * rate), note: ""
-    };
+  /* Read one input value as clean text. */
+  function val(id) {
+    var el = $(id);
+    return el ? String(el.value || "").trim() : "";
   }
+
+  /* =====================================================================
+     2. Saved data
+     ===================================================================== */
+
   function mkRice(sl, billDate, season, monthYear, lorry, variety, bags, netTonnes, moisture, deposit, frk) {
     return {
       id: "ri-" + sl, sl: sl, season: season, monthYear: monthYear, billDate: billDate,
@@ -780,6 +762,7 @@
     };
   }
 
+  /* The first data that shows when the app opens for the first time. */
   function seedDb() {
     return {
       mrm: [
@@ -826,49 +809,55 @@
     };
   }
 
-  function readOld(key) {
+  /* Read an old list of records from the first version of this app. */
+  function readOldList(key) {
     try {
       var raw = localStorage.getItem(key);
       var list = raw ? JSON.parse(raw) : null;
       return Array.isArray(list) ? list : null;
-    } catch (e) { return null; }
+    } catch (e) {
+      return null;
+    }
   }
 
-  var db = (function () {
+  function loadDb() {
     try {
       var raw = localStorage.getItem(DB_KEY);
-      var parsed = raw ? JSON.parse(raw) : null;
-      if (parsed && parsed.mrm && parsed.paddy) return parsed;
-    } catch (e) {}
-    var fresh = seedDb();
-    var oldMrm = readOld("rmm.mrm.onefile.v1");
-    var oldGd = readOld("rmm.godown.onefile.v1");
-    if (oldMrm && oldMrm.length) fresh.mrm = oldMrm.map(function (m) { return m.id ? m : Object.assign({ id: uid("m") }, m); });
-    if (oldGd && oldGd.length) fresh.godown = oldGd.map(function (g) { return g.id ? g : Object.assign({ id: uid("g") }, g); });
-    return fresh;
-  })();
+      var saved = raw ? JSON.parse(raw) : null;
+      if (saved && saved.mrm && saved.paddy) return saved;
+    } catch (e) { /* saved data is broken, start again */ }
 
-  if (!Array.isArray(db.rate) || !db.rate.length || db.rate[0].km === undefined) {
-    db.rate = seedDb().rate;
+    var fresh = seedDb();
+    var oldMrm = readOldList("rmm.mrm.onefile.v1");
+    var oldGodown = readOldList("rmm.godown.onefile.v1");
+    if (oldMrm && oldMrm.length) {
+      fresh.mrm = oldMrm.map(function (m) { return m.id ? m : Object.assign({ id: uid("m") }, m); });
+    }
+    if (oldGodown && oldGodown.length) {
+      fresh.godown = oldGodown.map(function (g) { return g.id ? g : Object.assign({ id: uid("g") }, g); });
+    }
+    return fresh;
   }
-  if (!Array.isArray(db.lorry) || !db.lorry.length || db.lorry[0].remarks === undefined) {
-    db.lorry = seedDb().lorry;
+
+  var db = loadDb();
+
+  /* Add a list if a saved record from an old version does not have it. */
+  function fillMissingLists() {
+    var fresh = seedDb();
+    if (!Array.isArray(db.rate) || !db.rate.length || db.rate[0].km === undefined) db.rate = fresh.rate;
+    if (!Array.isArray(db.lorry) || !db.lorry.length || db.lorry[0].remarks === undefined) db.lorry = fresh.lorry;
+    if (!Array.isArray(db.season) || !db.season.length || db.season[0].fromMonth === undefined) db.season = fresh.season;
+    if (!Array.isArray(db.paddy) || !db.paddy.length || db.paddy[0].monthYear === undefined) db.paddy = fresh.paddy;
+    if (!Array.isArray(db.rice) || !db.rice.length || db.rice[0].monthYear === undefined) db.rice = fresh.rice;
   }
-  if (!Array.isArray(db.season) || !db.season.length || db.season[0].fromMonth === undefined) {
-    db.season = seedDb().season;
-  }
-  if (!Array.isArray(db.paddy) || !db.paddy.length || db.paddy[0].monthYear === undefined) {
-    db.paddy = seedDb().paddy;
-  }
-  if (!Array.isArray(db.rice) || !db.rice.length || db.rice[0].monthYear === undefined) {
-    db.rice = seedDb().rice;
-  }
+  fillMissingLists();
 
   function saveDb() {
-    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { /* storage is full or blocked */ }
   }
   saveDb();
 
+  /* The next Sl. No. for a new paddy or rice entry. */
   function nextSl() {
     var max = 1250;
     (db.paddy || []).concat(db.rice || []).forEach(function (r) {
@@ -877,7 +866,12 @@
     return max + 1;
   }
 
-  /* ---------------- icons ---------------- */
+  /* =====================================================================
+     3. Icons
+     To add a new icon, put its SVG path here and use its name in the code.
+     ===================================================================== */
+
+  /* Small line icons (24 x 24) for labels, buttons and boxes. */
   var ICONS = {
     mill: '<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h6M9 13.5h6"/>',
     store: '<path d="m3 9 9-6 9 6v10.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5Z"/><path d="M8 21v-6h8v6"/><path d="M9 9.5h6"/>',
@@ -908,52 +902,83 @@
     end: '<path d="M4 20V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5V20"/><path d="M8 9h8M8 12.5h8M8 16h5"/>'
   };
 
-  function ico(name, size, cls) {
-    var body = ICONS[name] || ICONS.tag;
-    return '<svg class="' + (cls || "") + '" width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  /* Draw one small icon. */
+  function icon(name, size, cls) {
+    return '<svg class="' + (cls || "") + '" width="' + (size || 16) + '" height="' + (size || 16) +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[name] || ICONS.tag) + "</svg>";
   }
 
-  /* ---------------- schemas ---------------- */
-  var F = {
-    text: function (k, label, ph, icon) { return { k: k, label: label, type: "text", ph: ph, icon: icon }; },
-    num: function (k, label, ph, icon) { return { k: k, label: label, type: "text", mode: "numeric", ph: ph, icon: icon }; },
-    date: function (k, label) { return { k: k, label: label, type: "date", icon: "calendar" }; },
-    tel: function (k, label, ph) { return { k: k, label: label, type: "tel", ph: ph, icon: "phone2" }; },
-    sel: function (k, label, opts, icon, blank) { return { k: k, label: label, type: "select", opts: opts, blank: blank, icon: icon }; },
-    area: function (k, label, ph, icon) { return { k: k, label: label, type: "textarea", ph: ph, icon: icon }; },
-    textarea: function (k, label, ph, icon) { return { k: k, label: label, type: "textarea", ph: ph, icon: icon }; }
+  /* Bigger icons (32 x 32) for the menu cards. */
+  var BIG_ICONS = {
+    home: '<path d="M4.5 15 16 5l11.5 10"/><path d="M7 13.5V26a1 1 0 0 0 1 1h5.5v-7.5h5V27H24a1 1 0 0 0 1-1V13.5"/>',
+    db: '<ellipse cx="16" cy="7.5" rx="9.5" ry="3.8"/><path d="M6.5 7.5v17c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8v-17"/><path d="M6.5 16c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8"/>',
+    mill: '<path d="M3.5 27V16.5l6 3.3v-3.3l6 3.3v-3.3l5.5 3V27Z"/><path d="M21 19.5V5.5h3.5V27"/><path d="M3.5 27h24"/><path d="M7.5 22.5h2.5M12.5 22.5h2.5M17.5 22.5h1.5"/>',
+    godown: '<path d="M4.5 14.5 16 5l11.5 9.5"/><path d="M6.5 13.5V27h19V13.5"/><path d="M11 27v-5.5a1.5 1.5 0 0 1 1.5-1.5h7a1.5 1.5 0 0 1 1.5 1.5V27"/><path d="M11 23.5h10"/>',
+    lorry: '<path d="M3 22V10h14v12"/><path d="M17 13h5.5l4 4v5h-2.5"/><path d="M3 22h3M12 22h5.5"/><circle cx="9" cy="23" r="2.4"/><circle cx="20.5" cy="23" r="2.4"/>',
+    rate: '<ellipse cx="13.5" cy="9" rx="8.5" ry="3.4"/><path d="M5 9v5.5c0 1.9 3.8 3.4 8.5 3.4s8.5-1.5 8.5-3.4V9"/><path d="M5 14.5V20c0 1.9 3.8 3.4 8.5 3.4"/><circle cx="22" cy="21" r="7.5" fill="#fff"/><path d="M19.5 17.5h5M19.5 20h5M22.5 17.5c1.5 0 1.5 2.5-1 2.5h-1.5l3 3"/>',
+    cal: '<rect x="4.5" y="6.5" width="23" height="21" rx="3.5"/><path d="M4.5 12.5h23M10.5 4v5M21.5 4v5"/><path d="M9.5 17h2M15 17h2M20.5 17h2M9.5 22h2M15 22h2"/>',
+    doc: '<path d="M8 4.5h10l6 6V25a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M18 4.5v6h6"/><path d="M10.5 15.5h6M13.5 12.5v6"/>',
+    pen: '<path d="M6 26l2-6.5L22.5 5a2.8 2.8 0 0 1 4 4L12 23.5Z"/><path d="m19 8.5 4 4"/>',
+    chart: '<path d="M5 27V13h5v14M13.5 27V6.5h5V27M22 27V17h5v10"/><path d="M3.5 27h25"/>'
   };
 
-  var KM_OPTS = (function () {
-    var out = [];
-    for (var i = 1; i <= 40; i++) out.push(String(i));
-    return out;
-  })();
+  function bigIcon(name, cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : "") +
+      ' viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      BIG_ICONS[name] + "</svg>";
+  }
+
+  /* =====================================================================
+     4. Field and list definitions
+     A field is a small object: k = key in the record, label = text above
+     the box, type = input / select / date / textarea, and so on.
+     ===================================================================== */
+
+  function textField(k, label, ph, ic, extra) {
+    return Object.assign({ k: k, label: label, type: "text", ph: ph, icon: ic }, extra || {});
+  }
+  function numField(k, label, ph, ic, extra) {
+    return Object.assign({ k: k, label: label, type: "text", mode: "numeric", ph: ph, icon: ic }, extra || {});
+  }
+  function dateField(k, label) {
+    return { k: k, label: label, type: "date", icon: "calendar" };
+  }
+  function telField(k, label, ph) {
+    return { k: k, label: label, type: "tel", ph: ph, icon: "phone2" };
+  }
+  function selectField(k, label, opts, ic, blank, extra) {
+    return Object.assign({ k: k, label: label, type: "select", opts: opts, blank: blank, icon: ic }, extra || {});
+  }
+
+  /* KM 1 to 40, as text. */
+  var KM_OPTS = [];
+  for (var km = 1; km <= 40; km++) KM_OPTS.push(String(km));
+
+  /* Months from January 2026 to December 2027. */
+  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var SEASON_MONTHS = [];
+  for (var year = 2026; year <= 2027; year++) {
+    for (var month = 0; month < 12; month++) SEASON_MONTHS.push(MONTH_NAMES[month] + " " + year);
+  }
 
   var PADDY_VARIETIES = ["BPT 5204", "ADT 37", "CR 1009", "ASD 16", "CO 51"];
   var RICE_VARIETIES = ["Raw rice", "Boiled rice", "Steam rice", "Broken rice"];
   var RICE_DEPOSITS = ["TNCSC", "Miller", "Party"];
 
-  var SEASON_MONTHS = (function () {
-    var names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    var out = [];
-    for (var y = 2026; y <= 2027; y++) {
-      for (var m = 0; m < 12; m++) out.push(names[m] + " " + y);
-    }
-    return out;
-  })();
-
+  /* Master screens: form fields and table columns. */
   var MASTERS = {
     mrm: {
       title: "MRM Master",
       note: "Add or edit a rice mill. Tap a mill name to edit.",
+      tapWord: "MRM name",
       fields: [
-        Object.assign(F.text("name", "Name of the MRM", "MRM Name", "mill"), { req: true }),
-        F.textarea("address", "Address", "Address", "pin"),
-        F.text("district", "District", "District", "globe"),
-        F.text("gst", "GST Number", "GST Number", "card"),
-        F.text("millCode", "Mill Code", "Mill Code", "code"),
-        F.tel("mobile", "Mobile Number", "Mobile Number"),
+        textField("name", "Name of the MRM", "MRM Name", "mill", { req: true }),
+        { k: "address", label: "Address", type: "textarea", ph: "Address", icon: "pin" },
+        textField("district", "District", "District", "globe"),
+        textField("gst", "GST Number", "GST Number", "card"),
+        textField("millCode", "Mill Code", "Mill Code", "code"),
+        telField("mobile", "Mobile Number", "Mobile Number"),
         { k: "email", label: "Email Id", type: "email", ph: "Ex: example@example.com", icon: "mail" }
       ],
       cols: [
@@ -968,18 +993,23 @@
     godown: {
       title: "Godown / DPC<br>Master",
       note: "Add a godown and its distance. Tap a name to edit.",
+      tapWord: "godown / DPC name",
       fields: [
-        Object.assign(F.text("name", "Name of the Godown / DPC", "Godown  Name", "store"), { req: true }),
-        Object.assign(F.num("distance", "Distance", "Distance", "ruler"), { req: true, hint: "Write the distance in km. Example: 12." })
+        textField("name", "Name of the Godown / DPC", "Godown  Name", "store", { req: true }),
+        numField("distance", "Distance", "Distance", "ruler", { req: true, hint: "Write the distance in km. Example: 12." })
       ],
-      cols: [{ k: "name", label: "Godown / DPC Name", link: true }, { k: "distance", label: "Distance" }]
+      cols: [
+        { k: "name", label: "Godown / DPC Name", link: true },
+        { k: "distance", label: "Distance" }
+      ]
     },
     lorry: {
       title: "Lorry Master",
       note: "Add a lorry and a remark. Tap the lorry number to edit.",
+      tapWord: "lorry number",
       fields: [
-        Object.assign(F.text("name", "Lorry Number", "Lorry Number", "truck"), { req: true }),
-        F.textarea("remarks", "Remarks", "Remarks", "note")
+        textField("name", "Lorry Number", "Lorry Number", "truck", { req: true }),
+        { k: "remarks", label: "Remarks", type: "textarea", ph: "Remarks", icon: "note" }
       ],
       cols: [
         { k: "name", label: "Lorry Number", link: true },
@@ -989,11 +1019,12 @@
     rate: {
       title: "Rate Master (per KM)",
       note: "Rates for each KM. Tap the KM number in the table to edit.",
+      tapWord: "KM number",
       fields: [
-        Object.assign(F.sel("km", "KM", KM_OPTS, "ruler"), { req: true }),
-        Object.assign(F.num("tncsc", "TNCSC Rate", "TNCSC Rate", "coins"), { req: true }),
-        Object.assign(F.num("miller", "Rate Provided to Miller", "Rate Provided to Miller", "mill"), { req: true }),
-        Object.assign(F.num("lorryRate", "Rate Provided to Lorry Owner", "Rate Provided to Lorry Owner", "truck"), { req: true })
+        selectField("km", "KM", KM_OPTS, "ruler", "", { req: true }),
+        numField("tncsc", "TNCSC Rate", "TNCSC Rate", "coins", { req: true }),
+        numField("miller", "Rate Provided to Miller", "Rate Provided to Miller", "mill", { req: true }),
+        numField("lorryRate", "Rate Provided to Lorry Owner", "Rate Provided to Lorry Owner", "truck", { req: true })
       ],
       cols: [
         { k: "km", label: "KM", link: true },
@@ -1005,10 +1036,11 @@
     season: {
       title: "Season Master",
       note: "Add a season name and its months. Tap the season name to edit.",
+      tapWord: "season name",
       fields: [
-        Object.assign(F.text("name", "Name of the Season", "Name of the Season", "calendar"), { req: true }),
-        Object.assign(F.sel("fromMonth", "Season Month From", SEASON_MONTHS, "calendar", "Select Month & Year"), { req: true }),
-        Object.assign(F.sel("toMonth", "Season Month To", SEASON_MONTHS, "calendar", "Select Month & Year"), { req: true })
+        textField("name", "Name of the Season", "Name of the Season", "calendar", { req: true }),
+        selectField("fromMonth", "Season Month From", SEASON_MONTHS, "calendar", "Select Month & Year", { req: true }),
+        selectField("toMonth", "Season Month To", SEASON_MONTHS, "calendar", "Select Month & Year", { req: true })
       ],
       cols: [
         { k: "name", label: "Name of the Season", link: true },
@@ -1018,198 +1050,10 @@
     }
   };
 
-  var TITLES = {
-    home: "Rice Mill Godown Management",
-    mrm: "MRM Master", godown: "Godown / DPC Master", lorry: "Lorry Master", rate: "Rate Master", season: "Season Master",
-    "entry-paddy": "Paddy Entry",     "entry-rice": "Rice Entry",
-    "edit-paddy": "Edit - Paddy Entry", "edit-rice": "Edit - Rice Entry",
-    "report-godown": "Godown List Report", "report-truck": "Godown wise Truck Summary Report", "report-waiting": "Godown wise Waiting List"
-  };
-
-  var GROUP = {
-    mrm: "Master", godown: "Master", lorry: "Master", rate: "Master", season: "Master",
-    "entry-paddy": "New Entry", "entry-rice": "New Entry",
-    "edit-paddy": "Edit", "edit-rice": "Edit",
-    "report-godown": "Reports", "report-truck": "Reports", "report-waiting": "Reports"
-  };
-
-  /* ---------------- small builders ---------------- */
-  function crumbs(view) {
-    var g = GROUP[view];
-    return '<nav class="crumbs" aria-label="Path"><a data-view="home">Home</a> <span class="sep">-</span> <strong>' + esc(g || "Dashboard") + "</strong></nav>";
-  }
-
-  function heading(view) {
-    var m = MASTERS[view];
-    return '<div class="page-head"><h2>' +
-      (m ? m.title : esc(TITLES[view] || "")) + "</h2><p>" + esc(m ? m.note : (SUB_NOTES[view] || "")) + "</p></div>";
-  }
-
-  var SUB_NOTES = {
-    "entry-paddy": "Fill the lorry, load and godown details. Weight and amount calculate as you type.",
-    "entry-rice": "Fill the fields in this order and press Save entry.",
-    "edit-paddy": "Pick a Season and Month & Year, then press VIEW DETAILS.",
-    "edit-rice": "Pick a Season and Month & Year, then press VIEW DETAILS.",
-    "report-godown": "Bags in each godown, from the saved entries.",
-    "report-truck": "Lorries, bags and amount for each godown.",
-    "report-waiting": "Lorries at the gate and their wait time."
-  };
-
-  function fieldHTML(f, id, value, labelText) {
-    var label = labelText || f.label;
-    var input;
-    if (f.type === "textarea") {
-      input = '<textarea id="' + id + '" rows="3" placeholder="' + esc(f.ph || "") + '">' + esc(value || "") + "</textarea>";
-    } else if (f.type === "select") {
-      input = '<select id="' + id + '">' +
-        (f.blank ? '<option value="">' + esc(f.blank) + "</option>" : "") +
-        f.opts.map(function (o) {
-          var v = typeof o === "string" ? o : o.v;
-          var t = typeof o === "string" ? o : o.t;
-          return "<option" + (String(value || "") === String(v) ? " selected" : "") + ">" + esc(t) + "</option>";
-        }).join("") + '</select><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-    } else {
-      input = '<input id="' + id + '" type="' + f.type + '"' +
-        (f.mode ? ' inputmode="' + f.mode + '"' : "") +
-        (f.readonly ? " readonly" : "") +
-        ' placeholder="' + esc(f.ph || "") + '" value="' + esc(value || "") + '">';
-    }
-    return '<label class="field"><span class="field__label">' + ico(f.icon || "tag", 15) + esc(label) +
-      (f.req ? ' <span class="req">*</span>' : "") + "</span>" +
-      '<span class="field__box">' + ico(f.icon || "tag", 17) + input + "</span>" +
-      (f.hint ? '<span class="field__hint">' + esc(f.hint) + "</span>" : "") + "</label>";
-  }
-
-  function cell(col, row) {
-    var v = row[col.k];
-    if (col.money) return money(v);
-    if (col.date) return esc(fmtDate(v));
-    return esc(v);
-  }
-
-  function tableHTML(rows, cols, editAttr, wrap) {
-    var wrapClass = wrap ? " wrap" : "";
-    if (!rows.length) {
-      return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' +
-        '<th>Sl. No.</th>' + cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("") +
-        '</tr></thead><tbody><tr><td class="empty" colspan="' + (cols.length + 1) + '">No record yet. Fill the form and press Submit.</td></tr></tbody></table></div>';
-    }
-    var head = '<th>Sl. No.</th>' + cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("");
-    var body = rows.map(function (r, i) {
-      return "<tr><td>" + (i + 1) + "</td>" + cols.map(function (c, ci) {
-        var text = cell(c, r);
-        if (ci === 0 && c.link) {
-          return '<td><button type="button" class="link" ' + editAttr + '="' + esc(r.id) + '">' + text + "</button></td>";
-        }
-        return "<td>" + text + "</td>";
-      }).join("") + "</tr>";
-    }).join("");
-    return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
-  }
-
-  /* ---------------- views ---------------- */
-  var IC36 = {
-    home: '<path d="M4.5 15 16 5l11.5 10"/><path d="M7 13.5V26a1 1 0 0 0 1 1h5.5v-7.5h5V27H24a1 1 0 0 0 1-1V13.5"/>',
-    db: '<ellipse cx="16" cy="7.5" rx="9.5" ry="3.8"/><path d="M6.5 7.5v17c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8v-17"/><path d="M6.5 16c0 2.1 4.3 3.8 9.5 3.8s9.5-1.7 9.5-3.8"/>',
-    mill: '<path d="M3.5 27V16.5l6 3.3v-3.3l6 3.3v-3.3l5.5 3V27Z"/><path d="M21 19.5V5.5h3.5V27"/><path d="M3.5 27h24"/><path d="M7.5 22.5h2.5M12.5 22.5h2.5M17.5 22.5h1.5"/>',
-    godown: '<path d="M4.5 14.5 16 5l11.5 9.5"/><path d="M6.5 13.5V27h19V13.5"/><path d="M11 27v-5.5a1.5 1.5 0 0 1 1.5-1.5h7a1.5 1.5 0 0 1 1.5 1.5V27"/><path d="M11 23.5h10"/>',
-    lorry: '<path d="M3 22V10h14v12"/><path d="M17 13h5.5l4 4v5h-2.5"/><path d="M3 22h3M12 22h5.5"/><circle cx="9" cy="23" r="2.4"/><circle cx="20.5" cy="23" r="2.4"/>',
-    rate: '<ellipse cx="13.5" cy="9" rx="8.5" ry="3.4"/><path d="M5 9v5.5c0 1.9 3.8 3.4 8.5 3.4s8.5-1.5 8.5-3.4V9"/><path d="M5 14.5V20c0 1.9 3.8 3.4 8.5 3.4"/><circle cx="22" cy="21" r="7.5" fill="#fff"/><path d="M19.5 17.5h5M19.5 20h5M22.5 17.5c1.5 0 1.5 2.5-1 2.5h-1.5l3 3"/>',
-    cal: '<rect x="4.5" y="6.5" width="23" height="21" rx="3.5"/><path d="M4.5 12.5h23M10.5 4v5M21.5 4v5"/><path d="M9.5 17h2M15 17h2M20.5 17h2M9.5 22h2M15 22h2"/>',
-    doc: '<path d="M8 4.5h10l6 6V25a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M18 4.5v6h6"/><path d="M10.5 15.5h6M13.5 12.5v6"/>',
-    pen: '<path d="M6 26l2-6.5L22.5 5a2.8 2.8 0 0 1 4 4L12 23.5Z"/><path d="m19 8.5 4 4"/>',
-    chart: '<path d="M5 27V13h5v14M13.5 27V6.5h5V27M22 27V17h5v10"/><path d="M3.5 27h25"/>'
-  };
-
-  function isvg(body, cls) {
-    return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
-  }
-
-  var VIEW_STYLE = {
-    mrm: ["acc-gold", "mill"], godown: ["acc-blue", "godown"], lorry: ["acc-green", "lorry"], rate: ["acc-red", "rate"], season: ["acc-purple", "cal"],
-    "entry-paddy": ["acc-gold", "doc"], "entry-rice": ["acc-gold", "doc"],
-    "edit-paddy": ["acc-blue", "pen"], "edit-rice": ["acc-blue", "pen"],
-    "report-godown": ["acc-green", "chart"], "report-truck": ["acc-green", "chart"], "report-waiting": ["acc-green", "chart"]
-  };
-
-  function homeView() {
-    var chev = '<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-    function sub(view, label) { return '<a class="link-item" data-view="' + view + '">' + esc(label) + "</a>"; }
-    function item(view, cls, icon, title, note) {
-      return '<a class="m-item ' + cls + ' link-item" data-view="' + view + '">' +
-        '<span class="m-item__ico">' + isvg(icon) + '</span>' +
-        '<span class="m-item__txt"><strong>' + esc(title) + '</strong><small>' + esc(note) + '</small></span>' + chev + '</a>';
-    }
-    function row(view, icoCls, icon, title, note) {
-      return '<div class="grp m-group"><button type="button" aria-expanded="false">' +
-        '<span class="m-ico ' + icoCls + '">' + isvg(icon) + '</span>' +
-        '<span class="m-txt"><strong>' + esc(title) + '</strong><small>' + esc(note) + '</small></span>' + chev + '</button>' +
-        '<div class="sub">' + sub(view[0], view[1]) + sub(view[2], view[3]) + '</div></div>';
-    }
-    return '<section class="view is-on" id="view-home">' +
-      '<nav class="menu">' +
-        '<a class="m-home link-item is-active" data-view="home"><span class="m-ico">' + isvg(IC36.home) + '</span><span class="m-txt"><strong>Home</strong></span>' + chev + '</a>' +
-        '<div class="grp m-group m-group--master is-open"><button type="button" aria-expanded="true"><span class="m-ico">' + isvg(IC36.db) + '</span><span class="m-txt"><strong>Master</strong> <span class="m-sub">(Setup &amp; Configuration)</span></span>' + chev + '</button>' +
-          '<div class="sub">' +
-            item("mrm", "m-item--mrm", IC36.mill, "MRM Master", "Manage Rice Mill Details") +
-            item("godown", "m-item--godown", IC36.godown, "Godown / DPC Master", "Manage Godown & Storage Locations") +
-            item("lorry", "m-item--lorry", IC36.lorry, "Lorry Master", "Manage Lorry / Vehicle Details") +
-            item("rate", "m-item--rate", IC36.rate, "Rate Master", "Set Paddy, Rice & Other Rates") +
-            item("season", "m-item--season", IC36.cal, "Season Master", "Configure Milling Seasons") +
-          '</div></div>' +
-        row(["entry-paddy", "Paddy Entry", "entry-rice", "Rice Entry"], "m-ico--new", IC36.doc, "New Entry", "Add New Transaction / Record") +
-        row(["edit-paddy", "Paddy Entry", "edit-rice", "Rice Entry"], "m-ico--edit", IC36.pen, "Edit", "Modify Existing Records") +
-        row(["report-godown", "Godown List", "report-truck", "Godown wise Truck Summary"], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports") +
-      '</nav>' +
-    '</section>';
-  }
-
-  function drawerMenu() {
-    var chev = '<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-    function sub(view, label) { return '<a class="link-item" data-view="' + view + '">' + esc(label) + "</a>"; }
-    function item(view, cls, icon, title, note) {
-      return '<a class="m-item ' + cls + ' link-item" data-view="' + view + '">' +
-        '<span class="m-item__ico">' + isvg(icon) + '</span>' +
-        '<span class="m-item__txt"><strong>' + esc(title) + '</strong>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</span>' + chev + '</a>';
-    }
-    function row(items, icoCls, icon, title, note) {
-      return '<div class="grp m-group"><button type="button" aria-expanded="false">' +
-        '<span class="m-ico ' + icoCls + '">' + isvg(icon) + '</span>' +
-        '<span class="m-txt"><strong>' + esc(title) + '</strong><small>' + esc(note) + '</small></span>' + chev + '</button>' +
-        '<div class="sub">' + items.map(function (p) { return item(p[0], p[1], p[2], p[3], ""); }).join("") + '</div></div>';
-    }
-    return '<a class="m-home link-item" data-view="home"><span class="m-ico">' + isvg(IC36.home) + '</span><span class="m-txt"><strong>Home</strong></span>' + chev + '</a>' +
-      '<div class="grp m-group m-group--master is-open"><button type="button" aria-expanded="true"><span class="m-ico">' + isvg(IC36.db) + '</span><span class="m-txt"><strong>Master</strong> <span class="m-sub">(Setup &amp; Configuration)</span></span>' + chev + '</button>' +
-        '<div class="sub">' +
-          item("mrm", "m-item--mrm", IC36.mill, "MRM Master", "Manage Rice Mill Details") +
-          item("godown", "m-item--godown", IC36.godown, "Godown / DPC Master", "Manage Godown & Storage Locations") +
-          item("lorry", "m-item--lorry", IC36.lorry, "Lorry Master", "Manage Lorry / Vehicle Details") +
-          item("rate", "m-item--rate", IC36.rate, "Rate Master", "Set Paddy, Rice & Other Rates") +
-          item("season", "m-item--season", IC36.cal, "Season Master", "Configure Milling Seasons") +
-        '</div></div>' +
-      row([["entry-paddy", "m-item--mrm", IC36.doc, "Paddy Entry"], ["entry-rice", "m-item--lorry", IC36.doc, "Rice Entry"]], "m-ico--new", IC36.doc, "New Entry", "Add New Transaction / Record") +
-      row([["edit-paddy", "m-item--godown", IC36.pen, "Paddy Entry"], ["edit-rice", "m-item--season", IC36.pen, "Rice Entry"]], "m-ico--edit", IC36.pen, "Edit", "Modify Existing Records") +
-      row([["report-godown", "m-item--godown", IC36.godown, "Godown List"], ["report-truck", "m-item--lorry", IC36.lorry, "Godown wise Truck Summary"], ["report-waiting", "m-item--rate", IC36.cal, "Godown wise Waiting List"]], "m-ico--rep", IC36.chart, "Reports", "View Stock, Transaction & Other Reports");
-  }
-
-  function masterView(key) {
-    var m = MASTERS[key];
-    var st = VIEW_STYLE[key] || ["acc-blue", "doc"];
-    var fields = m.fields.map(function (f) { return fieldHTML(f, "f-" + key + "-" + f.k, ""); }).join("");
-    return '<section class="view ' + st[0] + '" id="view-' + key + '">' + crumbs(key) + heading(key) +
-      '<form class="card" id="form-master-' + key + '" data-master="' + key + '" novalidate>' + fields +
-        '<button class="submit" type="submit">' + ico("check", 18) + '<span id="btn-' + key + '">Submit</span></button>' +
-      "</form>" +
-      '<section class="card recent"><div class="recent__head"><span class="recent__icon">' + isvg(IC36[st[1]]) + "</span>" +
-        "<div><h3>Recent Updates</h3><p>For edit, tap the " + (key === "mrm" ? "MRM name" : key === "godown" ? "godown / DPC name" : key === "lorry" ? "lorry number" : key === "rate" ? "KM number" : "season name") + " in the table.</p></div></div>" +
-        '<div id="body-' + key + '"></div></section></section>';
-  }
-
+  /* Paddy and rice entry forms. Both use one section of fields. */
   var ENTRY = {
     paddy: {
-      key: "paddy",
       title: "Paddy Entry",
-      note: "Fill the fields in this order and press Submit.",
       sections: [
         { name: "Paddy entry", hint: "Season, dates, lorry, load and gunny", fields: [
           { k: "season", label: "Season", type: "select", icon: "calendar", req: true, blank: "Select Season", opts: [] },
@@ -1233,9 +1077,7 @@
       ]
     },
     rice: {
-      key: "rice",
       title: "Rice Entry",
-      note: SUB_NOTES["entry-rice"],
       sections: [
         { name: "Rice entry", hint: "Season, bill, lorry, load and gunny", fields: [
           { k: "season", label: "Season", type: "select", icon: "calendar", req: true, blank: "Select Season", opts: [] },
@@ -1261,115 +1103,322 @@
     }
   };
 
-  function todayISO() {
-    var d = new Date();
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  /* Page titles, breadcrumb group names and help lines. */
+  var TITLES = {
+    home: "Rice Mill Godown Management",
+    mrm: "MRM Master", godown: "Godown / DPC Master", lorry: "Lorry Master", rate: "Rate Master", season: "Season Master",
+    "entry-paddy": "Paddy Entry", "entry-rice": "Rice Entry",
+    "edit-paddy": "Edit - Paddy Entry", "edit-rice": "Edit - Rice Entry",
+    "report-godown": "Godown List Report", "report-truck": "Godown wise Truck Summary Report", "report-waiting": "Godown wise Waiting List"
+  };
+
+  var GROUP = {
+    mrm: "Master", godown: "Master", lorry: "Master", rate: "Master", season: "Master",
+    "entry-paddy": "New Entry", "entry-rice": "New Entry",
+    "edit-paddy": "Edit", "edit-rice": "Edit",
+    "report-godown": "Reports", "report-truck": "Reports", "report-waiting": "Reports"
+  };
+
+  var SUB_NOTES = {
+    "entry-paddy": "Fill the lorry, load and godown details. Weight and amount calculate as you type.",
+    "entry-rice": "Fill the fields in this order and press Save entry.",
+    "edit-paddy": "Pick a Season and Month & Year, then press VIEW DETAILS.",
+    "edit-rice": "Pick a Season and Month & Year, then press VIEW DETAILS.",
+    "report-godown": "Bags in each godown, from the saved entries.",
+    "report-truck": "Lorries, bags and amount for each godown.",
+    "report-waiting": "Lorries at the gate and their wait time."
+  };
+
+  /* Color set and big icon for each screen. */
+  var VIEW_STYLE = {
+    mrm: ["acc-gold", "mill"], godown: ["acc-blue", "godown"], lorry: ["acc-green", "lorry"], rate: ["acc-red", "rate"], season: ["acc-purple", "cal"],
+    "entry-paddy": ["acc-gold", "doc"], "entry-rice": ["acc-gold", "doc"],
+    "edit-paddy": ["acc-blue", "pen"], "edit-rice": ["acc-blue", "pen"],
+    "report-godown": ["acc-green", "chart"], "report-truck": ["acc-green", "chart"], "report-waiting": ["acc-green", "chart"]
+  };
+
+  /* =====================================================================
+     5. HTML builders
+     ===================================================================== */
+
+  /* Breadcrumb line at the top of a screen. */
+  function crumbs(view) {
+    return '<nav class="crumbs" aria-label="Path"><a data-view="home">Home</a> <span class="sep">-</span> <strong>' +
+      esc(GROUP[view] || "Dashboard") + "</strong></nav>";
   }
 
-  function entryView(kind) {
-    var cfg = ENTRY[kind];
-    var view = "entry-" + kind;
-    var defaults = { date: todayISO(), bagwt: "50" };
-    var sections = cfg.sections.map(function (sec, si) {
-      var fields = sec.fields.map(function (f) {
-        var f2 = Object.assign({}, f);
-        if (f2.k === "lorry") f2.opts = db.lorry.map(function (l) { return l.name; });
-        if (f2.k === "mrm") f2.opts = db.mrm.map(function (m) { return m.name; });
-        if (f2.k === "godown") f2.opts = db.godown.map(function (g) { return g.name; });
-        if (f2.k === "variety" && kind === "paddy") f2.opts = PADDY_VARIETIES;
-        if (f2.k === "season") f2.opts = db.season.map(function (s) { return s.name; });
-        if (f2.k === "monthYear") f2.opts = SEASON_MONTHS;
-        return fieldHTML(f2, "e-" + kind + "-" + f2.k, defaults[f2.k] || "");
-      }).join("");
-      return '<div class="sect"><div class="sect__head"><span class="sect__ico">' + isvg(IC36.doc) + "</span>" +
-        "<div><h3>" + esc(sec.name) + "</h3><p>" + esc(sec.hint) + "</p></div></div>" + fields + "</div>";
-    }).join("");
+  /* Red page title and the help line below it. */
+  function heading(view) {
+    var m = MASTERS[view];
+    return '<div class="page-head"><h2>' + (m ? m.title : esc(TITLES[view] || "")) +
+      "</h2><p>" + esc(m ? m.note : (SUB_NOTES[view] || "")) + "</p></div>";
+  }
 
-    return '<section class="view ' + (VIEW_STYLE[view] || ["acc-gold", "doc"])[0] + '" id="view-' + view + '">' + crumbs(view) + heading(view) +
-      '<form class="card" id="entry-' + kind + '" data-entry="' + kind + '" novalidate>' + sections +
-        '<button class="submit" type="submit">' + ico("check", 18) + "Save entry</button>" +
-      "</form></section>";
+  /* One labeled form field. */
+  function fieldHTML(f, id, value) {
+    var input;
+    if (f.type === "textarea") {
+      input = '<textarea id="' + id + '" rows="3" placeholder="' + esc(f.ph || "") + '">' + esc(value || "") + "</textarea>";
+    } else if (f.type === "select") {
+      var options = f.opts.map(function (o) {
+        var v = typeof o === "string" ? o : o.v;
+        var t = typeof o === "string" ? o : o.t;
+        return "<option" + (String(value || "") === String(v) ? " selected" : "") + ">" + esc(t) + "</option>";
+      }).join("");
+      input = '<select id="' + id + '">' + (f.blank ? '<option value="">' + esc(f.blank) + "</option>" : "") + options +
+        '</select><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    } else {
+      input = '<input id="' + id + '" type="' + f.type + '"' +
+        (f.mode ? ' inputmode="' + f.mode + '"' : "") +
+        (f.readonly ? " readonly" : "") +
+        ' placeholder="' + esc(f.ph || "") + '" value="' + esc(value || "") + '">';
+    }
+    return '<label class="field"><span class="field__label">' + icon(f.icon || "tag", 15) + esc(f.label) +
+      (f.req ? ' <span class="req">*</span>' : "") + "</span>" +
+      '<span class="field__box">' + icon(f.icon || "tag", 17) + input + "</span>" +
+      (f.hint ? '<span class="field__hint">' + esc(f.hint) + "</span>" : "") + "</label>";
+  }
+
+  /* One table cell value. */
+  function cell(col, row) {
+    var v = row[col.k];
+    if (col.money) return money(v);
+    if (col.date) return esc(fmtDate(v));
+    return esc(v);
+  }
+
+  /* A table for a master screen. The first column is a link to edit. */
+  function tableHTML(rows, cols, editAttr, wrap) {
+    var wrapClass = wrap ? " wrap" : "";
+    var head = "<th>Sl. No.</th>" + cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("");
+    if (!rows.length) {
+      return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head +
+        '</tr></thead><tbody><tr><td class="empty" colspan="' + (cols.length + 1) + '">No record yet. Fill the form and press Submit.</td></tr></tbody></table></div>';
+    }
+    var body = rows.map(function (r, i) {
+      return "<tr><td>" + (i + 1) + "</td>" + cols.map(function (c, ci) {
+        var text = cell(c, r);
+        if (ci === 0 && c.link) {
+          return '<td><button type="button" class="link" ' + editAttr + '="' + esc(r.id) + '">' + text + "</button></td>";
+        }
+        return "<td>" + text + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+  }
+
+  /* =====================================================================
+     6. Menu (Home screen and sidebar)
+     ===================================================================== */
+
+  var CHEV = '<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+
+  var MASTER_ITEMS = [
+    ["mrm", "m-item--mrm", "mill", "MRM Master", "Manage Rice Mill Details"],
+    ["godown", "m-item--godown", "godown", "Godown / DPC Master", "Manage Godown & Storage Locations"],
+    ["lorry", "m-item--lorry", "lorry", "Lorry Master", "Manage Lorry / Vehicle Details"],
+    ["rate", "m-item--rate", "rate", "Rate Master", "Set Paddy, Rice & Other Rates"],
+    ["season", "m-item--season", "cal", "Season Master", "Configure Milling Seasons"]
+  ];
+
+  /* New Entry, Edit and Reports.
+     home   = plain links shown on the Home screen
+     drawer = pastel link cards shown in the sidebar */
+  var MENU_GROUPS = [
+    {
+      tone: "m-ico--new", icon: "doc", title: "New Entry", note: "Add New Transaction / Record",
+      home: [["entry-paddy", "Paddy Entry"], ["entry-rice", "Rice Entry"]],
+      drawer: [["entry-paddy", "m-item--mrm", "doc", "Paddy Entry"], ["entry-rice", "m-item--lorry", "doc", "Rice Entry"]]
+    },
+    {
+      tone: "m-ico--edit", icon: "pen", title: "Edit", note: "Modify Existing Records",
+      home: [["edit-paddy", "Paddy Entry"], ["edit-rice", "Rice Entry"]],
+      drawer: [["edit-paddy", "m-item--godown", "pen", "Paddy Entry"], ["edit-rice", "m-item--season", "pen", "Rice Entry"]]
+    },
+    {
+      tone: "m-ico--rep", icon: "chart", title: "Reports", note: "View Stock, Transaction & Other Reports",
+      home: [["report-godown", "Godown List"], ["report-truck", "Godown wise Truck Summary"]],
+      drawer: [["report-godown", "m-item--godown", "godown", "Godown List"], ["report-truck", "m-item--lorry", "lorry", "Godown wise Truck Summary"], ["report-waiting", "m-item--rate", "cal", "Godown wise Waiting List"]]
+    }
+  ];
+
+  /* One pastel link card. */
+  function menuItem(view, tone, iconName, title, note) {
+    return '<a class="m-item ' + tone + ' link-item" data-view="' + view + '">' +
+      '<span class="m-item__ico">' + bigIcon(iconName) + "</span>" +
+      '<span class="m-item__txt"><strong>' + esc(title) + "</strong>" + (note ? "<small>" + esc(note) + "</small>" : "") + "</span>" +
+      CHEV + "</a>";
+  }
+
+  /* One plain text link (Home screen only). */
+  function plainLink(view, title) {
+    return '<a class="link-item" data-view="' + view + '">' + esc(title) + "</a>";
+  }
+
+  /* A white group card that opens and closes its sub links. */
+  function menuGroup(subHTML, tone, iconName, title, note) {
+    return '<div class="grp m-group"><button type="button" aria-expanded="false">' +
+      '<span class="m-ico ' + tone + '">' + bigIcon(iconName) + "</span>" +
+      '<span class="m-txt"><strong>' + esc(title) + "</strong><small>" + esc(note) + "</small></span>" + CHEV + "</button>" +
+      '<div class="sub">' + subHTML + "</div></div>";
+  }
+
+  function homeCard(active) {
+    return '<a class="m-home link-item' + (active ? " is-active" : "") + '" data-view="home">' +
+      '<span class="m-ico">' + bigIcon("home") + '</span><span class="m-txt"><strong>Home</strong></span>' + CHEV + "</a>";
+  }
+
+  /* Navy Master card with the five master screens. */
+  function masterCard(isOpen) {
+    return '<div class="grp m-group m-group--master' + (isOpen ? " is-open" : "") + '">' +
+      '<button type="button" aria-expanded="' + isOpen + '"><span class="m-ico">' + bigIcon("db") + "</span>" +
+      '<span class="m-txt"><strong>Master</strong> <span class="m-sub">(Setup &amp; Configuration)</span></span>' + CHEV + "</button>" +
+      '<div class="sub">' + MASTER_ITEMS.map(function (it) { return menuItem(it[0], it[1], it[2], it[3], it[4]); }).join("") + "</div></div>";
+  }
+
+  /* The Home screen menu. */
+  function homeView() {
+    var groups = MENU_GROUPS.map(function (g) {
+      var links = g.home.map(function (it) { return plainLink(it[0], it[1]); }).join("");
+      return menuGroup(links, g.tone, g.icon, g.title, g.note);
+    }).join("");
+    return '<section class="view is-on" id="view-home"><nav class="menu">' + homeCard(true) + masterCard(true) + groups + "</nav></section>";
+  }
+
+  /* The sidebar menu. */
+  function drawerMenu() {
+    var groups = MENU_GROUPS.map(function (g) {
+      var links = g.drawer.map(function (it) { return menuItem(it[0], it[1], it[2], it[3]); }).join("");
+      return menuGroup(links, g.tone, g.icon, g.title, g.note);
+    }).join("");
+    return homeCard(false) + masterCard(true) + groups;
+  }
+
+  /* =====================================================================
+     7. Screen builders
+     ===================================================================== */
+
+  /* One master screen: the form on top, the table below. */
+  function masterView(key) {
+    var m = MASTERS[key];
+    var style = VIEW_STYLE[key] || ["acc-blue", "doc"];
+    var fields = m.fields.map(function (f) { return fieldHTML(f, "f-" + key + "-" + f.k, ""); }).join("");
+    return '<section class="view ' + style[0] + '" id="view-' + key + '">' + crumbs(key) + heading(key) +
+      '<form class="card" id="form-master-' + key + '" data-master="' + key + '" novalidate>' + fields +
+        '<button class="submit" type="submit">' + icon("check", 18) + '<span id="btn-' + key + '">Submit</span></button>' +
+      "</form>" +
+      '<section class="card recent"><div class="recent__head"><span class="recent__icon">' + bigIcon(style[1]) + "</span>" +
+        "<div><h3>Recent Updates</h3><p>For edit, tap the " + m.tapWord + " in the table.</p></div></div>" +
+        '<div id="body-' + key + '"></div></section></section>';
+  }
+
+  /* Give an entry field its live list of choices. */
+  function entryField(kind, f) {
+    var out = Object.assign({}, f);
+    if (out.k === "lorry") out.opts = db.lorry.map(function (l) { return l.name; });
+    if (out.k === "season") out.opts = db.season.map(function (s) { return s.name; });
+    if (out.k === "monthYear") out.opts = SEASON_MONTHS;
+    if (out.k === "variety") out.opts = kind === "paddy" ? PADDY_VARIETIES : RICE_VARIETIES;
+    return out;
   }
 
   function entryFields(kind, prefix) {
     var list = [];
     ENTRY[kind].sections.forEach(function (s) { s.fields.forEach(function (f) { list.push(f); }); });
-    return list.map(function (f) {
-      var f2 = Object.assign({}, f);
-      if (f2.k === "lorry") f2.opts = db.lorry.map(function (l) { return l.name; });
-      if (f2.k === "season") f2.opts = db.season.map(function (s) { return s.name; });
-      if (f2.k === "monthYear") f2.opts = SEASON_MONTHS;
-      if (f2.k === "variety") f2.opts = kind === "paddy" ? PADDY_VARIETIES : RICE_VARIETIES;
-      return fieldHTML(f2, prefix + f2.k, "");
-    }).join("");
+    return list.map(function (f) { return fieldHTML(entryField(kind, f), prefix + f.k, ""); }).join("");
   }
 
+  /* New entry screen (paddy or rice). */
+  function entryView(kind) {
+    var cfg = ENTRY[kind];
+    var view = "entry-" + kind;
+    var sections = cfg.sections.map(function (sec) {
+      var fields = sec.fields.map(function (f) { return fieldHTML(entryField(kind, f), "e-" + kind + "-" + f.k, ""); }).join("");
+      return '<div class="sect"><div class="sect__head"><span class="sect__ico">' + bigIcon("doc") + "</span>" +
+        "<div><h3>" + esc(sec.name) + "</h3><p>" + esc(sec.hint) + "</p></div></div>" + fields + "</div>";
+    }).join("");
+    return '<section class="view ' + (VIEW_STYLE[view] || ["acc-gold", "doc"])[0] + '" id="view-' + view + '">' + crumbs(view) + heading(view) +
+      '<form class="card" id="entry-' + kind + '" data-entry="' + kind + '" novalidate>' + sections +
+        '<button class="submit" type="submit">' + icon("check", 18) + "Save entry</button>" +
+      "</form></section>";
+  }
+
+  /* Edit screen: pick a period, see the rows, change one row. */
   function editView(kind) {
     var view = "edit-" + kind;
-    var filter = [
+    var label = kind === "paddy" ? "Paddy" : "Rice";
+    var filterFields = [
       { k: "season", label: "Season", type: "select", icon: "calendar", blank: "Select Season", opts: db.season.map(function (s) { return s.name; }) },
       { k: "monthYear", label: "Month & Year", type: "select", icon: "calendar", blank: "Select Month & Year", opts: SEASON_MONTHS }
     ].map(function (f) { return fieldHTML(f, "filt-" + kind + "-" + f.k, ""); }).join("");
     return '<section class="view acc-blue" id="view-' + view + '">' + crumbs(view) + heading(view) +
       '<form class="card" id="filter-edit-' + kind + '" data-editfilter="' + kind + '" novalidate>' +
-        '<div class="sect__head"><span class="sect__ico">' + isvg(IC36.cal) + "</span>" +
-        "<div><h3>Pick the period</h3><p>Select a season and a month, then press VIEW DETAILS.</p></div></div>" + filter +
+        '<div class="sect__head"><span class="sect__ico">' + bigIcon("cal") + "</span>" +
+        "<div><h3>Pick the period</h3><p>Select a season and a month, then press VIEW DETAILS.</p></div></div>" + filterFields +
         '<div class="actrow"><button class="btn-view" type="submit">VIEW DETAILS</button></div></form>' +
-      '<section class="card is-hidden" id="result-edit-' + kind + '"><div class="recent__head"><span class="recent__icon">' + isvg(IC36.pen) + "</span>" +
-        "<div><h3>Saved " + (kind === "paddy" ? "Paddy" : "Rice") + " entries</h3><p>Latest first. Tap Edit to change a row.</p></div></div>" +
+      '<section class="card is-hidden" id="result-edit-' + kind + '"><div class="recent__head"><span class="recent__icon">' + bigIcon("pen") + "</span>" +
+        "<div><h3>Saved " + label + " entries</h3><p>Latest first. Tap Edit to change a row.</p></div></div>" +
         '<div id="body-edit-' + kind + '"></div></section>' +
       '<form class="card is-hidden" id="edit-' + kind + '" data-edit="' + kind + '" novalidate>' +
-        '<div class="sect"><div class="sect__head"><span class="sect__ico">' + isvg(IC36.pen) + "</span>" +
+        '<div class="sect"><div class="sect__head"><span class="sect__ico">' + bigIcon("pen") + "</span>" +
         "<div><h3>Edit entry</h3><p>Change the values and press Update entry.</p></div></div>" + entryFields(kind, "ed-" + kind + "-") + "</div>" +
-        '<button class="submit" type="submit">' + ico("check", 18) + '<span id="ebtn-' + kind + '">Update entry</span></button>' +
+        '<button class="submit" type="submit">' + icon("check", 18) + '<span id="ebtn-' + kind + '">Update entry</span></button>' +
       "</form></section>";
   }
 
+  /* Report screen: date range on top, result table below. */
   function reportView(kind) {
     var view = "report-" + kind;
     return '<section class="view acc-green" id="view-' + view + '">' + crumbs(view) + heading(view) +
       '<form class="card" id="filter-' + view + '" data-repfilter="' + kind + '" novalidate>' +
-        '<div class="sect__head"><span class="sect__ico">' + isvg(IC36.cal) + "</span>" +
+        '<div class="sect__head"><span class="sect__ico">' + bigIcon("cal") + "</span>" +
         "<div><h3>Date Range</h3><p>Pick a start date and an end date.</p></div></div>" +
         '<div class="rangerow">' +
           '<input class="datebox" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" id="rp-' + kind + '-from" aria-label="From date">' +
           '<span class="to">to</span>' +
           '<input class="datebox" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" id="rp-' + kind + '-to" aria-label="To date">' +
           '<button class="btn-view" type="submit">VIEW DETAILS</button>' +
-        '</div></form>' +
-      '<section class="card is-hidden" id="result-' + view + '"><div class="recent__head"><span class="recent__icon">' + isvg(IC36.chart) + "</span>" +
-      "<div><h3>Result</h3><p>Season 2026-27 · saved entries</p></div></div>" +
-      '<div id="body-' + view + '"></div></section></section>';
+        "</div></form>" +
+      '<section class="card is-hidden" id="result-' + view + '"><div class="recent__head"><span class="recent__icon">' + bigIcon("chart") + "</span>" +
+        "<div><h3>Result</h3><p>Season 2026-27 · saved entries</p></div></div>" +
+        '<div id="body-' + view + '"></div></section></section>';
   }
 
+  /* =====================================================================
+     8. Table and report data
+     ===================================================================== */
+
+  /* Saved paddy or rice rows for the period picked in the Edit screen. */
   function editFilter(kind) {
-    var s = val("filt-" + kind + "-season");
-    var m = val("filt-" + kind + "-monthYear");
+    var season = val("filt-" + kind + "-season");
+    var monthYear = val("filt-" + kind + "-monthYear");
     return (db[kind] || []).filter(function (r) {
-      return (!s || r.season === s) && (!m || r.monthYear === m);
+      return (!season || r.season === season) && (!monthYear || r.monthYear === monthYear);
     });
   }
 
+  /* "25-12-2026" -> "2026-12-25" */
   function isoFromDMY(v) {
     var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(String(v || "").trim());
     return m ? m[3] + "-" + m[2] + "-" + m[1] : String(v || "").trim();
   }
 
+  /* True when the date is inside the from .. to range. Empty dates pass. */
   function inRange(dateStr, from, to) {
     var d = String(dateStr || "").slice(0, 10);
     if (!d) return true;
-    var f = isoFromDMY(from), t = isoFromDMY(to);
+    var f = isoFromDMY(from);
+    var t = isoFromDMY(to);
     if (f && d < f) return false;
     if (t && d > t) return false;
     return true;
   }
 
-  /* ---------------- data tables ---------------- */
   function masterRows(key) {
-    var m = MASTERS[key];
-    return tableHTML(db[key] || [], m.cols, "data-master-edit", true);
+    return tableHTML(db[key] || [], MASTERS[key].cols, "data-master-edit", true);
   }
 
+  /* Rows for the Edit screen table. */
   function entryRows(kind) {
     var cols = kind === "paddy" ? [
       { k: "sl", label: "Sl. No." },
@@ -1388,10 +1437,10 @@
       { k: "netTonnes", label: "Net weight (t)" }
     ];
     var rows = editFilter(kind).slice().sort(function (a, b) { return Number(b.sl) - Number(a.sl); });
-    var wrapClass = " wrap";
     var head = cols.map(function (c) { return "<th>" + esc(c.label) + "</th>"; }).join("") + "<th></th>";
     if (!rows.length) {
-      return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + '</tr></thead><tbody><tr><td class="empty" colspan="8">No entry yet. Use New Entry.</td></tr></tbody></table></div>';
+      return '<div class="table-wrap wrap"><table><thead><tr>' + head +
+        '</tr></thead><tbody><tr><td class="empty" colspan="8">No entry yet. Use New Entry.</td></tr></tbody></table></div>';
     }
     var body = rows.map(function (r) {
       return "<tr>" + cols.map(function (c) {
@@ -1401,36 +1450,43 @@
       }).join("") +
       '<td><button type="button" class="link" data-edit-row="' + esc(r.id) + '" data-kind="' + kind + '">Edit</button></td></tr>';
     }).join("");
-    return '<div class="table-wrap' + wrapClass + '"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+    return '<div class="table-wrap wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
   function reportGodown() {
-    var from = val("rp-godown-from"), to = val("rp-godown-to");
+    var from = val("rp-godown-from");
+    var to = val("rp-godown-to");
     var names = (db.godown || []).map(function (g) { return g.name; });
     (db.paddy || []).concat(db.rice || []).forEach(function (r) {
       if (r.godown && names.indexOf(r.godown) === -1) names.push(r.godown);
     });
     var rows = names.map(function (name) {
-      var p = (db.paddy || []).filter(function (r) { return r.godown === name && inRange(r.date, from, to); });
-      var ri = (db.rice || []).filter(function (r) { return r.godown === name && inRange(r.date, from, to); });
-      var bags = p.concat(ri).reduce(function (s, r) { return s + Number(r.bags || 0); }, 0);
-      var last = p.concat(ri).map(function (r) { return r.date; }).sort().pop();
-      return { name: name, paddy: p.length, rice: ri.length, bags: bags, last: last };
+      var paddy = (db.paddy || []).filter(function (r) { return r.godown === name && inRange(r.date, from, to); });
+      var rice = (db.rice || []).filter(function (r) { return r.godown === name && inRange(r.date, from, to); });
+      var all = paddy.concat(rice);
+      return {
+        name: name,
+        paddy: paddy.length,
+        rice: rice.length,
+        bags: all.reduce(function (s, r) { return s + Number(r.bags || 0); }, 0),
+        last: all.map(function (r) { return r.date; }).sort().pop()
+      };
     });
     if (from || to) rows = rows.filter(function (r) { return r.paddy + r.rice > 0; });
     var head = "<th>Godown</th><th>Paddy entries</th><th>Rice entries</th><th>Total bags</th><th>Last entry</th>";
     var body = rows.length ? rows.map(function (r) {
-      return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + r.paddy + "</td><td>" + r.rice + "</td><td>" + num(r.bags) + "</td><td>" + esc(fmtDate(r.last)) + "</td></tr>";
+      return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + r.paddy + "</td><td>" + r.rice + "</td><td>" +
+        num(r.bags) + "</td><td>" + esc(fmtDate(r.last)) + "</td></tr>";
     }).join("") : '<tr><td class="empty" colspan="5">No entry in this date range.</td></tr>';
     return '<div class="table-wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
   function reportTruck() {
-    var from = val("rp-truck-from"), to = val("rp-truck-to");
+    var from = val("rp-truck-from");
+    var to = val("rp-truck-to");
     var rows = (db.lorry || []).map(function (l) {
-      var p = (db.paddy || []).filter(function (r) { return r.lorry === l.name && inRange(r.date, from, to); });
-      var ri = (db.rice || []).filter(function (r) { return r.lorry === l.name && inRange(r.date, from, to); });
-      var all = p.concat(ri);
+      var all = (db.paddy || []).filter(function (r) { return r.lorry === l.name && inRange(r.date, from, to); })
+        .concat((db.rice || []).filter(function (r) { return r.lorry === l.name && inRange(r.date, from, to); }));
       return {
         name: l.name,
         trips: all.length,
@@ -1442,13 +1498,15 @@
     if (from || to) rows = rows.filter(function (r) { return r.trips > 0; });
     var head = "<th>Lorry</th><th>Entries</th><th>Bags</th><th>Net weight</th><th>Amount</th>";
     var body = rows.length ? rows.map(function (r) {
-      return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + r.trips + "</td><td>" + num(r.bags) + "</td><td>" + num(r.net) + " kg</td><td>" + money(r.amount) + "</td></tr>";
+      return "<tr><td><b>" + esc(r.name) + "</b></td><td>" + r.trips + "</td><td>" + num(r.bags) + "</td><td>" +
+        num(r.net) + " kg</td><td>" + money(r.amount) + "</td></tr>";
     }).join("") : '<tr><td class="empty" colspan="5">No entry in this date range.</td></tr>';
     return '<div class="table-wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
   function reportWaiting() {
-    var from = val("rp-waiting-from"), to = val("rp-waiting-to");
+    var from = val("rp-waiting-from");
+    var to = val("rp-waiting-to");
     var rows = (db.waiting || []).filter(function (r) { return inRange(r.date, from, to); });
     var head = "<th>Lorry</th><th>Mill / party</th><th>Godown</th><th>Bags</th><th>In time</th><th>Waiting</th>";
     var body = rows.length ? rows.map(function (w) {
@@ -1458,28 +1516,32 @@
     return '<div class="table-wrap"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>";
   }
 
+  /* Fill every table in every screen with fresh data. */
   function renderTables() {
     Object.keys(MASTERS).forEach(function (key) {
-      var box = document.getElementById("body-" + key);
+      var box = $("body-" + key);
       if (box) box.innerHTML = masterRows(key);
     });
     ["paddy", "rice"].forEach(function (kind) {
-      var box = document.getElementById("body-edit-" + kind);
+      var box = $("body-edit-" + kind);
       if (box) box.innerHTML = entryRows(kind);
     });
-    var rg = document.getElementById("body-report-godown");
+    var rg = $("body-report-godown");
     if (rg) rg.innerHTML = reportGodown();
-    var rt = document.getElementById("body-report-truck");
+    var rt = $("body-report-truck");
     if (rt) rt.innerHTML = reportTruck();
-    var rw = document.getElementById("body-report-waiting");
+    var rw = $("body-report-waiting");
     if (rw) rw.innerHTML = reportWaiting();
   }
 
-  /* ---------------- render ---------------- */
-  var viewsBox = document.getElementById("views");
-  var phone = document.getElementById("phone");
-  var sheet = document.getElementById("sheet");
-  var toastBox = document.getElementById("toast");
+  /* =====================================================================
+     9. Show a screen, fill dropdowns, show a toast
+     ===================================================================== */
+
+  var viewsBox = $("views");
+  var phone = $("phone");
+  var sheet = $("sheet");
+  var toastBox = $("toast");
   var toastTimer = 0;
   var current = "home";
 
@@ -1490,61 +1552,54 @@
     toastTimer = setTimeout(function () { toastBox.classList.remove("is-on"); }, 2600);
   }
 
-  function build() {
-    viewsBox.innerHTML = homeView() +
-      Object.keys(MASTERS).map(masterView).join("") +
-      entryView("paddy") + entryView("rice") +
-      editView("paddy") + editView("rice") +
-      reportView("godown") + reportView("truck") + reportView("waiting");
-    renderTables();
-    show(current, true);
+  function hideEl(id, hide) {
+    var el = $(id);
+    if (el) el.classList.toggle("is-hidden", !!hide);
   }
 
+  /* Put a new list of choices into a dropdown and keep the old choice. */
   function fillSelect(id, list, blank) {
-    var el = document.getElementById(id);
+    var el = $(id);
     if (!el) return;
-    var cur = el.value;
+    var currentValue = el.value;
     el.innerHTML = (blank ? '<option value="">' + esc(blank) + "</option>" : "") +
       list.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("");
-    if (cur && list.indexOf(cur) > -1) el.value = cur;
+    if (currentValue && list.indexOf(currentValue) > -1) el.value = currentValue;
   }
 
-  function hideEl(id, hide) {
-    var el = document.getElementById(id);
-    if (el) el.classList.toggle("is-hidden", !!hide);
+  function namesOf(list) {
+    return (list || []).map(function (r) { return r.name; });
   }
 
   function refreshFilterOptions() {
     ["paddy", "rice"].forEach(function (kind) {
-      fillSelect("filt-" + kind + "-season", (db.season || []).map(function (s) { return s.name; }), "Select Season");
+      fillSelect("filt-" + kind + "-season", namesOf(db.season), "Select Season");
       fillSelect("filt-" + kind + "-monthYear", SEASON_MONTHS, "Select Month & Year");
     });
   }
 
   function refreshEntryOptions() {
-    var lorries = (db.lorry || []).map(function (l) { return l.name; });
-    var mills = (db.mrm || []).map(function (m) { return m.name; });
-    var godowns = (db.godown || []).map(function (g) { return g.name; });
     ["paddy", "rice"].forEach(function (kind) {
       var pre = "e-" + kind + "-";
-      fillSelect(pre + "lorry", lorries, "Select Lorry Number");
-      fillSelect(pre + "mrm", mills, "Select mill / party");
-      fillSelect(pre + "godown", godowns, "Select godown");
+      fillSelect(pre + "lorry", namesOf(db.lorry), "Select Lorry Number");
+      fillSelect(pre + "mrm", namesOf(db.mrm), "Select mill / party");
+      fillSelect(pre + "godown", namesOf(db.godown), "Select godown");
       fillSelect(pre + "variety", kind === "paddy" ? PADDY_VARIETIES : RICE_VARIETIES, kind === "paddy" ? "Select Paddy Variety" : "Select Rice Variety");
       fillSelect(pre + "deposit", RICE_DEPOSITS, "Select Deposit");
-      fillSelect(pre + "season", (db.season || []).map(function (s) { return s.name; }), "Select Season");
+      fillSelect(pre + "season", namesOf(db.season), "Select Season");
       fillSelect(pre + "monthYear", SEASON_MONTHS, "Select Month & Year");
     });
   }
 
+  /* Show one screen and hide the others. */
   function show(name, quiet) {
     if (!TITLES[name]) name = "home";
     current = name;
     if (name.indexOf("entry-") === 0) refreshEntryOptions();
     if (name.indexOf("edit-") === 0) {
-      var ek = name.slice(5);
-      hideEl("result-edit-" + ek, true);
-      hideEl("edit-" + ek, true);
+      var editKind = name.slice(5);
+      hideEl("result-edit-" + editKind, true);
+      hideEl("edit-" + editKind, true);
       refreshFilterOptions();
     }
     if (name.indexOf("report-") === 0) hideEl("result-" + name, true);
@@ -1557,107 +1612,101 @@
     if (!quiet) {
       sheet.scrollTop = 0;
       openMenu(false);
-      try { history.replaceState(null, "", "#" + name); } catch (e) {}
+      try { history.replaceState(null, "", "#" + name); } catch (e) { /* some browsers block this on a file URL */ }
     }
   }
 
+  /* Open or close the sidebar on a phone. */
   function openMenu(open) {
     phone.classList.toggle("is-menu", open);
-    document.getElementById("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  /* ---------------- interactions ---------------- */
+  function build() {
+    viewsBox.innerHTML = homeView() +
+      Object.keys(MASTERS).map(masterView).join("") +
+      entryView("paddy") + entryView("rice") +
+      editView("paddy") + editView("rice") +
+      reportView("godown") + reportView("truck") + reportView("waiting");
+    renderTables();
+    show(current, true);
+  }
+
+  /* =====================================================================
+     10. Clicks
+     ===================================================================== */
+
   document.addEventListener("click", function (event) {
+    /* Menu link: go to another screen. */
     var nav = event.target.closest("[data-view]");
     if (nav) {
       event.preventDefault();
       show(nav.getAttribute("data-view"));
       return;
     }
-    var edit = event.target.closest("[data-master-edit]");
-    if (edit) {
-      var id = edit.getAttribute("data-master-edit");
-      var form = edit.closest(".view").querySelector("form");
+
+    /* Master table: tap a name to load the row into the form. */
+    var masterEdit = event.target.closest("[data-master-edit]");
+    if (masterEdit) {
+      var masterId = masterEdit.getAttribute("data-master-edit");
+      var form = masterEdit.closest(".view").querySelector("form");
       var key = form.getAttribute("data-master");
-      var row = (db[key] || []).filter(function (r) { return r.id === id; })[0];
+      var row = (db[key] || []).filter(function (r) { return r.id === masterId; })[0];
       if (!row) return;
-      form.setAttribute("data-editing", id);
+      form.setAttribute("data-editing", masterId);
       MASTERS[key].fields.forEach(function (f) {
-        var el = document.getElementById("f-" + key + "-" + f.k);
+        var el = $("f-" + key + "-" + f.k);
         if (el) el.value = row[f.k] || "";
       });
-      document.getElementById("btn-" + key).textContent = "Update";
+      $("btn-" + key).textContent = "Update";
       sheet.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
+
+    /* Edit table: tap Edit to load the row into the edit form. */
     var rowEdit = event.target.closest("[data-edit-row]");
     if (rowEdit) {
       var kind = rowEdit.getAttribute("data-kind");
       var record = (db[kind] || []).filter(function (r) { return r.id === rowEdit.getAttribute("data-edit-row"); })[0];
       if (!record) return;
-      var formEl = document.getElementById("edit-" + kind);
-      formEl.setAttribute("data-editing", record.id);
+      var editForm = $("edit-" + kind);
+      editForm.setAttribute("data-editing", record.id);
       ENTRY[kind].sections.forEach(function (s) {
         s.fields.forEach(function (f) {
-          var el = document.getElementById("ed-" + kind + "-" + f.k);
+          var el = $("ed-" + kind + "-" + f.k);
           if (el) el.value = record[f.k] == null ? "" : record[f.k];
         });
       });
-      document.getElementById("ebtn-" + kind).textContent = "Update entry";
+      $("ebtn-" + kind).textContent = "Update entry";
       hideEl("edit-" + kind, false);
       toast("Entry " + record.sl + " is in the form. Press Update entry to save.");
-      formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      editForm.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+
+    /* Menu group: open or close its sub links. */
     var groupBtn = event.target.closest(".grp > button");
     if (groupBtn) {
-      var grp = groupBtn.parentElement;
-      var open = grp.classList.toggle("is-open");
+      var group = groupBtn.parentElement;
+      var open = group.classList.toggle("is-open");
       groupBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      var plus = groupBtn.querySelector(".plus");
-      if (plus) plus.textContent = open ? "−" : "+";
     }
   });
 
-  document.getElementById("menuBtn").addEventListener("click", function () { openMenu(true); });
-  document.getElementById("closeBtn").addEventListener("click", function () { openMenu(false); });
-  document.getElementById("scrim").addEventListener("click", function () { openMenu(false); });
-  document.getElementById("signOutBtn").addEventListener("click", function () { toast("Sign out is not set in this one-file app."); });
+  $("menuBtn").addEventListener("click", function () { openMenu(true); });
+  $("closeBtn").addEventListener("click", function () { openMenu(false); });
+  $("scrim").addEventListener("click", function () { openMenu(false); });
+  $("signOutBtn").addEventListener("click", function () { toast("Sign out is not set in this one-file app."); });
 
-  function val(id) {
-    var el = document.getElementById(id);
-    return el ? String(el.value || "").trim() : "";
-  }
+  /* =====================================================================
+     11. Forms
+     ===================================================================== */
 
-  function recalcEntry(kind) {}
-
-  function editCut(kind) {
-    var form = document.getElementById("edit-" + kind);
-    var id = form ? form.getAttribute("data-editing") : "";
-    var rec = (db[kind] || []).filter(function (r) { return r.id === id; })[0];
-    return rec ? Math.max(0, (Number(rec.moisture) || 0) - 17) : 0;
-  }
-
-  function recalcEdit(kind) {
-    var box = document.getElementById("ed-" + kind + "-amount");
-    if (!box) return;
-    var net = Number(val("ed-" + kind + "-net")) || 0;
-    var rate = Number(val("ed-" + kind + "-rate")) || 0;
-    var amount = Math.round((net * (1 - editCut(kind) / 100) / 100) * rate);
-    box.value = amount ? amount : "";
-  }
-
-  document.addEventListener("input", function (event) {
-    var form = event.target.closest("form");
-    if (!form) return;
-    if (form.id === "entry-paddy" || form.id === "entry-rice") recalcEntry(form.getAttribute("data-entry"));
-    if (form.id === "edit-paddy" || form.id === "edit-rice") recalcEdit(form.getAttribute("data-edit"));
-  });
-
-  function needsCheck(key, fields) {
+  /* Check the required and typed values. Returns a message, or "". */
+  function checkFields(prefix, fields) {
     for (var i = 0; i < fields.length; i++) {
       var f = fields[i];
-      var el = document.getElementById(key + f.k);
+      var el = $(prefix + f.k);
       if (!el) continue;
       var v = String(el.value || "").trim();
       if (f.req && !v) { el.focus(); return "Write the " + f.label.toLowerCase() + "."; }
@@ -1668,138 +1717,122 @@
     return "";
   }
 
+  function allFields(list) {
+    var out = [];
+    list.forEach(function (s) { s.fields.forEach(function (f) { out.push(f); }); });
+    return out;
+  }
+
+  /* Edit and report filters: show the result section. */
+  function runFilter(form) {
+    var kind = form.getAttribute("data-editfilter");
+    hideEl("result-edit-" + kind, false);
+    hideEl("edit-" + kind, true);
+    renderTables();
+    var n = editFilter(kind).length;
+    toast(n ? n + " " + (n === 1 ? "entry" : "entries") + " found." : "No saved entry for this filter. Clear it to see all.");
+  }
+
+  function runReport(form) {
+    var kind = form.getAttribute("data-repfilter");
+    hideEl("result-report-" + kind, false);
+    renderTables();
+    toast("Report ready. Change the dates and press VIEW DETAILS again to filter.");
+  }
+
+  /* Master form: add a new record, or update the one being edited. */
+  function saveMaster(form) {
+    var key = form.getAttribute("data-master");
+    var fields = MASTERS[key].fields;
+    var msg = checkFields("f-" + key + "-", fields);
+    if (msg) { toast(msg); return; }
+
+    var editingId = form.getAttribute("data-editing");
+    var record = { id: editingId || uid(key.slice(0, 1)) };
+    fields.forEach(function (f) { record[f.k] = val("f-" + key + "-" + f.k); });
+    if (key === "mrm" || key === "godown" || key === "lorry") record.name = record.name.toUpperCase();
+    if (key === "mrm" && record.gst) record.gst = record.gst.toUpperCase();
+
+    var list = db[key];
+    var at = list.findIndex(function (r) { return r.id === record.id; });
+    if (at > -1) list[at] = record; else list.unshift(record);
+    saveDb();
+
+    form.removeAttribute("data-editing");
+    $("btn-" + key).textContent = "Submit";
+    fields.forEach(function (f) {
+      var el = $("f-" + key + "-" + f.k);
+      if (el) el.value = "";
+    });
+    renderTables();
+    toast(editingId ? "Record updated. Tap the name in the table to edit again." : "Record saved. It is in the table below.");
+  }
+
+  /* New entry form: add a paddy or rice entry with the next Sl. No. */
+  function saveEntry(form) {
+    var kind = form.getAttribute("data-entry");
+    var fields = allFields(ENTRY[kind].sections).filter(function (f) { return !f.readonly; });
+    var msg = checkFields("e-" + kind + "-", fields);
+    if (msg) { toast(msg); return; }
+
+    var entry = { id: uid(kind.slice(0, 2)), sl: nextSl() };
+    fields.forEach(function (f) {
+      var v = val("e-" + kind + "-" + f.k);
+      entry[f.k] = f.mode ? (Number(v) || 0) : v;
+    });
+    // Two values the tables and reports read.
+    entry.date = kind === "paddy" ? entry.inDate : (entry.billDate || todayISO());
+    entry.net = Math.round((Number(entry.netTonnes) || 0) * 1000);
+
+    db[kind].push(entry);
+    saveDb();
+    form.reset();
+    renderTables();
+    toast("Entry saved. Sl. No. " + entry.sl + ". It is in Edit " + (kind === "paddy" ? "Paddy" : "Rice") + ".");
+  }
+
+  /* Edit form: write the changes back into the saved entry. */
+  function saveEdit(form) {
+    var kind = form.getAttribute("data-edit");
+    var id = form.getAttribute("data-editing");
+    if (!id) { toast("Tap a row in the table first."); return; }
+    var rec = db[kind].filter(function (r) { return r.id === id; })[0];
+    if (!rec) { toast("This entry is not found."); return; }
+    if (!val("ed-" + kind + "-lorry")) { $("ed-" + kind + "-lorry").focus(); toast("Write the lorry number."); return; }
+
+    allFields(ENTRY[kind].sections).forEach(function (f) {
+      var v = val("ed-" + kind + "-" + f.k);
+      rec[f.k] = f.mode ? (Number(v) || 0) : v;
+    });
+    rec.date = (kind === "paddy" ? rec.inDate : rec.billDate) || rec.date;
+    rec.net = Math.round((Number(rec.netTonnes) || 0) * 1000);
+    saveDb();
+
+    form.removeAttribute("data-editing");
+    $("ebtn-" + kind).textContent = "Update entry";
+    hideEl("edit-" + kind, true);
+    hideEl("result-edit-" + kind, false);
+    renderTables();
+    toast("Entry " + rec.sl + " updated.");
+  }
+
   document.addEventListener("submit", function (event) {
     var form = event.target;
     if (!form || !form.id) return;
     event.preventDefault();
 
-    if (form.id.indexOf("filter-edit-") === 0) {
-      var fk = form.getAttribute("data-editfilter");
-      hideEl("result-edit-" + fk, false);
-      hideEl("edit-" + fk, true);
-      renderTables();
-      var n = editFilter(fk).length;
-      toast(n ? n + " entr" + (n === 1 ? "y" : "ies") + " found." : "No saved entry for this filter. Clear it to see all.");
-      return;
-    }
-
-    if (form.id.indexOf("filter-report-") === 0) {
-      var rk = form.getAttribute("data-repfilter");
-      hideEl("result-report-" + rk, false);
-      renderTables();
-      toast("Report ready. Change the dates and press VIEW DETAILS again to filter.");
-      return;
-    }
-
-    if (form.id.indexOf("form-master-") === 0) {
-      var key = form.getAttribute("data-master");
-      var fields = MASTERS[key].fields;
-      var msg = needsCheck("f-" + key + "-", fields);
-      if (msg) { toast(msg); return; }
-      var record = { id: form.getAttribute("data-editing") || uid(key.slice(0, 1)) };
-      fields.forEach(function (f) { record[f.k] = val("f-" + key + "-" + f.k); });
-      if (key === "mrm" || key === "godown" || key === "lorry") record.name = record.name.toUpperCase();
-      if (key === "mrm" && record.gst) record.gst = record.gst.toUpperCase();
-      var list = db[key];
-      var at = list.findIndex(function (r) { return r.id === record.id; });
-      var editing = !!form.getAttribute("data-editing");
-      if (at > -1) list[at] = record; else list.unshift(record);
-      saveDb();
-      form.removeAttribute("data-editing");
-      document.getElementById("btn-" + key).textContent = "Submit";
-      fields.forEach(function (f) {
-        var el = document.getElementById("f-" + key + "-" + f.k);
-        if (el) el.value = "";
-      });
-      renderTables();
-      toast(editing ? "Record updated. Tap the name in the table to edit again." : "Record saved. It is in the table below.");
-      return;
-    }
-
-    if (form.id === "entry-paddy" || form.id === "entry-rice") {
-      var kind = form.getAttribute("data-entry");
-      var efields = [];
-      ENTRY[kind].sections.forEach(function (s) { s.fields.forEach(function (f) { if (!f.readonly) efields.push(f); }); });
-      var bad = needsCheck("e-" + kind + "-", efields);
-      if (bad) { toast(bad); return; }
-      var entry = { id: uid(kind.slice(0, 2)), sl: nextSl() };
-      if (kind === "paddy") {
-        entry.season = val("e-paddy-season");
-        entry.monthYear = val("e-paddy-monthYear");
-        entry.inDate = val("e-paddy-inDate");
-        entry.unloadDate = val("e-paddy-unloadDate");
-        entry.issueMemo = val("e-paddy-issueMemo");
-        entry.acknowledgement = val("e-paddy-acknowledgement");
-        entry.lorry = val("e-paddy-lorry");
-        entry.receiptSource = val("e-paddy-receiptSource");
-        entry.billSource = val("e-paddy-billSource");
-        entry.variety = val("e-paddy-variety");
-        entry.bags = Number(val("e-paddy-bags")) || 0;
-        entry.netTonnes = Number(val("e-paddy-netTonnes")) || 0;
-        entry.moisture = Number(val("e-paddy-moisture")) || 0;
-        entry.gunnyNB = val("e-paddy-gunnyNB");
-        entry.gunnyONB = val("e-paddy-gunnyONB");
-        entry.gunnySS = val("e-paddy-gunnySS");
-        entry.gunnySWP = val("e-paddy-gunnySWP");
-        entry.date = entry.inDate;
-        entry.net = Math.round(entry.netTonnes * 1000);
-      } else {
-        ENTRY.rice.sections.forEach(function (s) {
-          s.fields.forEach(function (f) {
-            var v = val("e-rice-" + f.k);
-            entry[f.k] = f.mode ? (Number(v) || 0) : v;
-          });
-        });
-        entry.date = entry.billDate || todayISO();
-        entry.net = Math.round((Number(entry.netTonnes) || 0) * 1000);
-      }
-      db[kind].push(entry);
-      saveDb();
-      form.reset();
-      recalcEntry(kind);
-      renderTables();
-      toast("Entry saved. Sl. No. " + entry.sl + ". It is in Edit " + (kind === "paddy" ? "Paddy" : "Rice") + ".");
-      return;
-    }
-
-    if (form.id === "edit-paddy" || form.id === "edit-rice") {
-      var k2 = form.getAttribute("data-edit");
-      var id = form.getAttribute("data-editing");
-      if (!id) { toast("Tap a row in the table first."); return; }
-      var rec = db[k2].filter(function (r) { return r.id === id; })[0];
-      if (!rec) { toast("This entry is not found."); return; }
-      if (!val("ed-" + k2 + "-lorry")) { document.getElementById("ed-" + k2 + "-lorry").focus(); toast("Write the lorry number."); return; }
-      if (k2 === "paddy") {
-        ENTRY.paddy.sections.forEach(function (s) {
-          s.fields.forEach(function (f) {
-            var v = val("ed-paddy-" + f.k);
-            rec[f.k] = f.mode ? (Number(v) || 0) : v;
-          });
-        });
-        rec.date = rec.inDate || rec.date;
-        rec.net = Math.round((Number(rec.netTonnes) || 0) * 1000);
-      } else {
-        ENTRY.rice.sections.forEach(function (s) {
-          s.fields.forEach(function (f) {
-            var v = val("ed-rice-" + f.k);
-            rec[f.k] = f.mode ? (Number(v) || 0) : v;
-          });
-        });
-        rec.date = rec.billDate || rec.date;
-        rec.net = Math.round((Number(rec.netTonnes) || 0) * 1000);
-      }
-      saveDb();
-      form.removeAttribute("data-editing");
-      document.getElementById("ebtn-" + k2).textContent = "Update entry";
-      hideEl("edit-" + k2, true);
-      hideEl("result-edit-" + k2, false);
-      renderTables();
-      toast("Entry " + rec.sl + " updated.");
-    }
+    if (form.id.indexOf("filter-edit-") === 0) runFilter(form);
+    else if (form.id.indexOf("filter-report-") === 0) runReport(form);
+    else if (form.id.indexOf("form-master-") === 0) saveMaster(form);
+    else if (form.id === "entry-paddy" || form.id === "entry-rice") saveEntry(form);
+    else if (form.id === "edit-paddy" || form.id === "edit-rice") saveEdit(form);
   });
 
-  /* ---------------- start ---------------- */
-  document.getElementById("drawerNav").innerHTML = drawerMenu();
+  /* =====================================================================
+     12. Start
+     ===================================================================== */
+
+  $("drawerNav").innerHTML = drawerMenu();
   build();
   var start = (location.hash || "").replace("#", "");
   show(TITLES[start] ? start : "home", true);
